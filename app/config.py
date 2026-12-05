@@ -22,6 +22,8 @@ DEFAULT_REGION = os.getenv("DEFAULT_REGION", "antilles")
 # Front React compilé (frontend/dist) : servi par l'API s'il existe (démo Colab / local)
 FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", BASE_DIR / "frontend" / "dist"))
 # Origines autorisées à appeler l'API depuis un autre site (ex. "https://inesnair.github.io"), séparées par des virgules
+# Adresse du vrai site (GitHub Pages) : la racine de l'API y redirige quand le front n'est pas embarqué
+FRONT_URL = os.getenv("FRONT_URL", "")
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 MODEL_VERSION = os.getenv("MODEL_VERSION", "api-locale")
 

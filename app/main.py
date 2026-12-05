@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
@@ -126,6 +126,8 @@ def _question(engine, attribut: str) -> ChatQuestion:
 @app.get("/", include_in_schema=False)
 def home():
     front = config.FRONTEND_DIST / "index.html"
+    if not front.exists() and config.FRONT_URL:
+        return RedirectResponse(config.FRONT_URL)
     return FileResponse(front if front.exists() else STATIC_DIR / "index.html")
 
 

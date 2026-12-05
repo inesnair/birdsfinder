@@ -31,7 +31,9 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
-          VITE_INFERENCE: onnx
+          # Le site appelle l'API Cloud Run (pré-filtre, bascule à 50 %, mode chat)
+          VITE_INFERENCE: api
+          VITE_API_BASE_URL: https://birdsfinder-api-plyiw5m5qq-od.a.run.app
           VITE_MODELS_BASE_URL: ${{ vars.VITE_MODELS_BASE_URL }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
