@@ -101,6 +101,9 @@ export function Identify() {
   const top = done?.predictions[0];
   // Seuil de bascule : sous 50 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
   const uncertain = !!top && top.confidence < config.uncertainThreshold;
+  // Le mode chat a besoin de l'API (version en ligne ONNX : pas de chat, on garde l'ancien affichage)
+  const chatAvailable = config.inference === "api";
+  const switchToChat = chatAvailable && uncertain;
 
   return (
     <section className="page identify">
@@ -139,9 +142,11 @@ export function Identify() {
                   {onPhone ? "Choisir dans la galerie" : "Importer une photo"}
                 </button>
                 <p className="hint">Un oiseau bien visible, le plus grand possible dans l'image.</p>
-                <button type="button" className="btn ghost" onClick={() => setChat(true)}>
-                  Pas de photo ? Décrire l'oiseau
-                </button>
+                {chatAvailable && (
+                  <button type="button" className="btn ghost" onClick={() => setChat(true)}>
+                    Pas de photo ? Décrire l'oiseau
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -199,15 +204,17 @@ export function Identify() {
                 <strong>Je ne vois pas d'oiseau sur cette photo.</strong> Essaie avec une photo où l'oiseau est
                 bien visible et assez grand dans l'image.
               </p>
-              <button type="button" className="btn secondary" onClick={() => setChat(true)}>
-                Il y a bien un oiseau : le décrire
-              </button>
+              {chatAvailable && (
+                <button type="button" className="btn secondary" onClick={() => setChat(true)}>
+                  Il y a bien un oiseau : le décrire
+                </button>
+              )}
             </div>
           )}
 
-          {region && (chat || (done?.isBird && uncertain)) && (
+          {region && (chat || (done?.isBird && switchToChat)) && (
             <>
-              {uncertain && top && !chat && (
+              {switchToChat && top && !chat && (
                 <div className="notice signal">
                   <p>
                     <strong>Je ne suis pas assez sûr de moi</strong> ({top.species.fr} à {pct(top.confidence)}, sous le
@@ -225,9 +232,9 @@ export function Identify() {
             </>
           )}
 
-          {done?.isBird && top && !uncertain && !chat && (
+          {done?.isBird && top && !switchToChat && !chat && (
             <>
-              <article className="specimen" aria-label="Résultat de l'identification">
+              <article className={`specimen${uncertain ? " uncertain" : ""}`} aria-label="Résultat de l'identification">
                 <div className="specimen-head">
                   <span>{zoneShortName(done.model.id)}</span>
                   <span>Modèle {done.model.version}</span>
@@ -254,6 +261,12 @@ export function Identify() {
                   </ol>
                 )}
               </article>
+              {uncertain && (
+                <div className="notice signal">
+                  <p><strong>Je ne suis pas sûr de moi</strong> (moins de 50 %). La photo est peut-être difficile, ou
+                    l'oiseau ne fait pas partie des espèces que je connais.</p>
+                </div>
+              )}
               <AiDisclaimer />
 
               {!user && (
