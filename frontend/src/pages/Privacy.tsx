@@ -86,6 +86,9 @@ export function Privacy() {
         <li>Google : connexion avec ton compte Google (seuls l'identité et l'e-mail sont demandés).</li>
         <li>GitHub Pages : hébergement du site. Comme tout hébergeur, il reçoit l'adresse IP des visiteurs.</li>
         <li>Hugging Face : hébergement des fichiers des modèles, téléchargés par ton navigateur (adresse IP technique).</li>
+        {config.inference === "api" && (
+          <li>Google Cloud Run (région Paris) : l'API qui analyse la photo ou la description, en mémoire, sans rien conserver.</li>
+        )}
       </ul>
       <p>
         Google, GitHub et Hugging Face sont des sociétés américaines : des données techniques peuvent être traitées hors de

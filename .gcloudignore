@@ -1,0 +1,18 @@
+# Fichiers envoyés à Google Cloud pour construire l'image : seulement ce dont l'API a besoin
+.git
+.github
+.venv
+frontend/
+notebooks/
+docs/
+reports/
+tests/
+bruno/
+supabase/
+runs/
+mlruns/
+data/raw*/
+data/bloc03/
+*.ipynb
+*.patch
+__pycache__/

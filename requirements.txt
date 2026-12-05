@@ -7,5 +7,5 @@ pydantic>=2.0
 torch>=2.2
 torchvision>=0.17
 # Mode chat (Bloc 03) : modèle scikit-learn sauvegardé avec joblib
-scikit-learn>=1.4
+scikit-learn==1.9.1   # même version que celle qui a entraîné models/chat_*.joblib
 pandas>=2.0
