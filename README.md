@@ -78,7 +78,22 @@ Exemple :
 curl -X POST "http://localhost:8000/predict/image?region=europe" -F "file=@ma_photo.jpg"
 ```
 
-Quand la confiance du meilleur résultat est inférieure à `CONFIDENCE_THRESHOLD` (0,5 par défaut), la réponse contient `"uncertain": true` et suggère de passer en mode chat.
+`POST /predict/image` suit 3 étapes :
+
+1. **Pré-filtre « est-ce un oiseau ? »** (`app/bird_filter.py`) : un MobileNetV3 pré-entraîné sur ImageNet, utilisé tel quel, additionne les probabilités de ses 59 classes d'oiseaux. Sous `BIRD_THRESHOLD` (0,5), la réponse contient `"is_bird": false` et aucune espèce (une photo de ciel ne devient plus « une pie à 20 % »).
+2. **CNN de la zone** : top 3 des espèces.
+3. **Seuil de bascule** : si la 1re espèce a moins de `CONFIDENCE_THRESHOLD` (0,5), la réponse contient `"uncertain": true` et le front passe en mode chat.
+
+Chaque réponse contient aussi `disclaimer` : la mention « réponse générée par une IA » (transparence, AI Act art. 50), également affichée dans le front.
+
+## Empreinte carbone (CodeCarbon)
+
+```bash
+pip install codecarbon
+python -m src.mesure_carbone chemin/vers/photos_test --region antilles
+```
+
+Mesure le coût d'une identification (pré-filtre + CNN), mix électrique français ; résultat dans `reports/emissions.csv`.
 
 ## Reproduire l'entraînement
 

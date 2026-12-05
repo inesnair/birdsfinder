@@ -12,6 +12,12 @@ export interface Prediction {
   confidence: number;
 }
 
+/** isBird : verdict du pré-filtre « est-ce un oiseau ? » (seulement en mode api ; sinon toujours vrai). */
+export interface ClassifyResult {
+  isBird: boolean;
+  predictions: Prediction[];
+}
+
 export type Progress = { phase: "download"; loaded: number; total: number } | { phase: "analyse" };
 
 type OrtModule = typeof import("onnxruntime-web");
@@ -27,7 +33,7 @@ export async function classify(
   file: Blob,
   onProgress?: (p: Progress) => void,
   topK = 3,
-): Promise<Prediction[]> {
+): Promise<ClassifyResult> {
   if (config.inference === "api") return classifyWithApi(model, file, topK);
   let probs: number[];
   if (config.inference === "mock") {
@@ -43,7 +49,7 @@ export async function classify(
     const output = await session.run({ [session.inputNames[0]]: input });
     probs = softmax(Array.from(output[session.outputNames[0]].data as Float32Array));
   }
-  return topPredictions(probs, model.classes, topK);
+  return { isBird: true, predictions: topPredictions(probs, model.classes, topK) };
 }
 
 /** Le modèle est-il déjà téléchargé sur cet appareil ? (pour annoncer un téléchargement) */
@@ -127,7 +133,7 @@ async function downloadModel(url: string, onProgress?: (p: Progress) => void): P
   return bytes;
 }
 
-async function classifyWithApi(model: RegionModel, file: Blob, topK: number): Promise<Prediction[]> {
+async function classifyWithApi(model: RegionModel, file: Blob, topK: number): Promise<ClassifyResult> {
   const form = new FormData();
   form.append("file", file, "photo.jpg");
   const response = await fetch(`${config.apiBaseUrl}/predict/image?region=${encodeURIComponent(model.id)}`, {
@@ -137,12 +143,13 @@ async function classifyWithApi(model: RegionModel, file: Blob, topK: number): Pr
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.detail || `L'API a répondu ${response.status}.`);
   const byId = new Map(model.classes.map((s) => [s.id, s]));
-  return (body.predictions as { species_id: string; name_fr: string; scientific_name?: string; confidence: number }[])
+  const predictions = (body.predictions as { species_id: string; name_fr: string; scientific_name?: string; confidence: number }[])
     .slice(0, topK)
     .map((p) => ({
       species: byId.get(p.species_id) ?? { id: p.species_id, fr: p.name_fr, sci: p.scientific_name ?? "" },
       confidence: p.confidence,
     }));
+  return { isBird: body.is_bird !== false, predictions };
 }
 
 export function softmax(logits: number[]): number[] {

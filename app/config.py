@@ -26,8 +26,17 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o
 MODEL_VERSION = os.getenv("MODEL_VERSION", "api-locale")
 
 TOP_K = int(os.getenv("TOP_K", "3"))                                   # nb d'espèces renvoyées
-CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.5"))  # en dessous : "pas sûr"
+# Seuil de bascule : si la 1re espèce (top 1) a moins de 50 % de confiance, on passe en mode chat
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.5"))
+# Pré-filtre (app/bird_filter.py) : en dessous de ce score, la photo n'est pas un oiseau
+BIRD_THRESHOLD = float(os.getenv("BIRD_THRESHOLD", "0.5"))
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "10"))
+
+# Mention de transparence (AI Act, art. 50) : renvoyée avec chaque résultat et affichée par le front
+AI_DISCLAIMER = (
+    "Réponse générée automatiquement par une intelligence artificielle. Elle peut être inexacte : "
+    "vérifie avec un guide d'identification ou une association naturaliste avant de t'y fier."
+)
 
 # Mode chat (Bloc 03) : un modèle scikit-learn par zone, entraîné dans le notebook 03
 CHAT_MODEL_PATH = Path(os.getenv("CHAT_MODEL_PATH", BASE_DIR / "models" / "chat_antilles.joblib"))
