@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { demoMode } from "../config";
+import { config, demoMode } from "../config";
 import { useApp } from "../state/app";
 import { ZoneSwitch } from "./ZoneSwitch";
 
@@ -31,11 +31,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
       </a>
       <header className="topbar">
         <a href="#/" className="brand" aria-label="BirdsFinder, accueil">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M14 38c6-14 20-22 34-18-3 2-5 5-6 8 5 0 8 3 9 6-9-2-16 1-21 7-5-3-11-4-16-3z" fill="currentColor" />
-            <path d="M48 25l8-1-7 4z" fill="var(--signal)" />
-          </svg>
-          <span>BirdsFinder</span>
+          <img src={`${config.baseUrl}logo.png`} alt="" width="34" height="34" />
+          <span>Birds<span className="brand-accent">Finder</span></span>
         </a>
         <nav className="topnav" aria-label="Navigation principale">
           {NAV.map((n) => (

@@ -130,6 +130,8 @@ def get_engine(region: str) -> ChatEngine:
 
 def phrase(result: ChatResult) -> str:
     """Petit message lisible pour la démo."""
+    if result.nb_reponses == 0 and not result.termine:
+        return "Réponds à quelques questions, je cherche l'oiseau avec toi."
     espece, p = result.predictions[0]
     pct = round(p * 100)
     if result.termine:

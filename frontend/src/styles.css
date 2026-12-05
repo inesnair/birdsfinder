@@ -149,11 +149,12 @@ main:focus {
   font-size: 1.15rem;
   margin-right: auto;
 }
-.brand svg {
-  width: 30px;
-  height: 30px;
-  color: var(--accent);
-  transition: color 0.3s;
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+.brand-accent {
+  color: #38c760; /* vert du logo */
 }
 .topnav {
   display: none;

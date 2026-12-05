@@ -131,14 +131,6 @@ def home():
     return FileResponse(front if front.exists() else STATIC_DIR / "index.html")
 
 
-@app.get("/favicon.svg", include_in_schema=False)
-def favicon():
-    icon = config.FRONTEND_DIST / "favicon.svg"
-    if not icon.exists():
-        raise HTTPException(status_code=404)
-    return FileResponse(icon)
-
-
 @app.get("/manifest")
 def manifest():
     """Même format que manifest.json publié sur le Hugging Face Hub : utilisé par le front en mode "api"."""
@@ -307,3 +299,15 @@ def chat(
         message=chat_mode.phrase(result),
         gains=result.gains,
     )
+
+
+# Déclarée en dernier : sinon elle intercepterait /health, /manifest, /stats...
+@app.get("/{name}", include_in_schema=False)
+def front_file(name: str):
+    """Logo et icônes du front (frontend/public), servis à la racine comme sur GitHub Pages."""
+    if name not in {"favicon.svg", "favicon.png", "logo.png", "apple-touch-icon.png"}:
+        raise HTTPException(status_code=404)
+    icon = config.FRONTEND_DIST / name
+    if not icon.exists():
+        raise HTTPException(status_code=404)
+    return FileResponse(icon)

@@ -10,6 +10,7 @@ interface ChatTurn {
   predictions: { species_id: string; name_fr: string; scientific_name?: string; confidence: number }[];
   question_suivante: { attribut: string; texte: string; choix: string[] } | null;
   termine: boolean;
+  nb_reponses: number;
   message: string;
 }
 
@@ -44,7 +45,12 @@ export function ChatMode({ region }: { region: RegionModel }) {
   const question = turn.question_suivante;
   return (
     <div className="chat">
-      <p className="chat-message">{turn.message}</p>
+      <p className="chat-message">
+        {/* Avant la 1re réponse, le modèle ne sait rien : on n'annonce pas d'espèce */}
+        {turn.nb_reponses === 0 && !turn.termine
+          ? "Réponds à quelques questions, je cherche l'oiseau avec toi."
+          : turn.message}
+      </p>
 
       {question && !turn.termine && (
         <div className="chat-question">
