@@ -28,8 +28,9 @@ CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o
 MODEL_VERSION = os.getenv("MODEL_VERSION", "api-locale")
 
 TOP_K = int(os.getenv("TOP_K", "3"))                                   # nb d'espèces renvoyées
-# Seuil de bascule : si la 1re espèce (top 1) a moins de 50 % de confiance, on passe en mode chat
-CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.5"))
+# Seuil de bascule : si la 1re espèce (top 1) a moins de 80 % de confiance, on passe en mode chat.
+# 50 % laissait passer des espèces inconnues (frégate prise pour un héron à 63 %).
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.8"))
 # Pré-filtre (app/bird_filter.py) : en dessous de ce score, la photo n'est pas un oiseau
 BIRD_THRESHOLD = float(os.getenv("BIRD_THRESHOLD", "0.5"))
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "10"))

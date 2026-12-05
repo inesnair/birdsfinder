@@ -99,7 +99,7 @@ export function Identify() {
   const done = status.kind === "done" ? status : null;
   const notBird = !!done && !done.isBird;
   const top = done?.predictions[0];
-  // Seuil de bascule : sous 50 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
+  // Seuil de bascule : sous 80 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
   const uncertain = !!top && top.confidence < config.uncertainThreshold;
   // Le mode chat a besoin de l'API (version en ligne ONNX : pas de chat, on garde l'ancien affichage)
   const chatAvailable = config.inference === "api";
@@ -218,7 +218,8 @@ export function Identify() {
                 <div className="notice signal">
                   <p>
                     <strong>Je ne suis pas assez sûr de moi</strong> ({top.species.fr} à {pct(top.confidence)}, sous le
-                    seuil de 50 %). Réponds à quelques questions pour m'aider.
+                    seuil de {pct(config.uncertainThreshold)}). Ce n'est peut-être pas une des {region.classes.length}{" "}
+                    espèces que je connais. Si c'en est une, réponds à quelques questions pour m'aider.
                   </p>
                   {otherZone && (
                     <button type="button" className="btn ghost small" onClick={() => setRegion(otherZone.id)}>
@@ -263,7 +264,7 @@ export function Identify() {
               </article>
               {uncertain && (
                 <div className="notice signal">
-                  <p><strong>Je ne suis pas sûr de moi</strong> (moins de 50 %). La photo est peut-être difficile, ou
+                  <p><strong>Je ne suis pas sûr de moi</strong> (moins de {pct(config.uncertainThreshold)}). La photo est peut-être difficile, ou
                     l'oiseau ne fait pas partie des espèces que je connais.</p>
                 </div>
               )}

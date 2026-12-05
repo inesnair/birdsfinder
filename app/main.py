@@ -206,7 +206,7 @@ async def predict_image(
 
     1. Pré-filtre : si ce n'est pas un oiseau, on s'arrête là (pas de nom d'espèce inventé).
     2. CNN de la zone : top 3 des espèces.
-    3. Si le top 1 est sous le seuil de bascule (50 %), `uncertain: true` : le front passe en mode chat.
+    3. Si le top 1 est sous le seuil de bascule (80 %), `uncertain: true` : le front passe en mode chat.
 
     `?region=antilles` ou `?region=europe` choisit le modèle (par défaut : DEFAULT_REGION).
     """
@@ -257,7 +257,8 @@ async def predict_image(
             for p in predictions
         ],
         uncertain=uncertain,
-        suggestion="Moins de 50 % de confiance : décris l'oiseau en mode chat (POST /chat)." if uncertain else None,
+        suggestion=(f"Moins de {config.CONFIDENCE_THRESHOLD:.0%} de confiance : décris l'oiseau en mode chat (POST /chat)."
+                    if uncertain else None),
     )
 
 

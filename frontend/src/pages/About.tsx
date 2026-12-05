@@ -21,7 +21,7 @@ export function About() {
           un score pour chacune des espèces de la zone.
         </li>
         <li>Les scores sont convertis en pourcentages ; les trois plus élevés sont affichés.</li>
-        <li>Sous 50 %, l'application signale qu'elle n'est pas sûre d'elle.</li>
+        <li>Sous 80 %, l'application signale qu'elle n'est pas sûre d'elle.</li>
       </ol>
       <p>
         {config.inference === "onnx"

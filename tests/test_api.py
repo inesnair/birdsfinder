@@ -175,10 +175,10 @@ def test_bird_gives_species_and_score(client):
     assert len(body["predictions"]) == 3
 
 
-def test_switch_threshold_is_50_percent(client):
-    use_fake(0.49)
+def test_switch_threshold_is_80_percent(client):
+    use_fake(0.63)  # la frégate prise pour un héron à 63 % doit basculer en mode chat
     assert client.post("/predict/image", files={"file": ("o.png", png_bytes(), "image/png")}).json()["uncertain"] is True
-    use_fake(0.5)
+    use_fake(0.8)
     assert client.post("/predict/image", files={"file": ("o.png", png_bytes(), "image/png")}).json()["uncertain"] is False
 
 
