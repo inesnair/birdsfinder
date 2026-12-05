@@ -7,7 +7,7 @@ from PIL import Image
 
 from app import config, inference
 from app.inference import Prediction
-from app.main import STATS, app, predictor_dependency
+from app.main import STATS, app, bird_filter_dependency, predictor_dependency
 
 
 class FakePredictor:
@@ -31,8 +31,13 @@ def png_bytes() -> bytes:
 
 @pytest.fixture
 def client():
+    use_bird_score(0.95)  # par défaut, le faux pré-filtre voit un oiseau
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+def use_bird_score(score: float):
+    app.dependency_overrides[bird_filter_dependency] = lambda: (lambda image: score)
 
 
 def use_fake(confidence: float):
@@ -148,3 +153,36 @@ def test_manifest_lists_regions_with_models(client, monkeypatch, tmp_path):
     europe = body["regions"]["europe"]
     assert [c["id"] for c in europe["classes"]] == ["Erithacus_rubecula", "Turdus_merula"]  # ordre alphabétique
     assert europe["classes"][0]["sci"] == "Erithacus rubecula"
+
+
+# ---------- Pré-filtre « est-ce un oiseau ? » et seuil de bascule ----------
+def test_not_a_bird_gives_no_species(client):
+    use_fake(0.9)
+    use_bird_score(0.1)  # photo de ciel, de singe...
+    before = STATS["not_bird"]
+    body = client.post("/predict/image", files={"file": ("ciel.png", png_bytes(), "image/png")}).json()
+    assert body["is_bird"] is False
+    assert body["predictions"] == []
+    assert "pas d'oiseau" in body["suggestion"]
+    assert STATS["not_bird"] == before + 1
+
+
+def test_bird_gives_species_and_score(client):
+    use_fake(0.9)
+    body = client.post("/predict/image", files={"file": ("oiseau.png", png_bytes(), "image/png")}).json()
+    assert body["is_bird"] is True
+    assert body["bird_score"] == 0.95
+    assert len(body["predictions"]) == 3
+
+
+def test_switch_threshold_is_50_percent(client):
+    use_fake(0.49)
+    assert client.post("/predict/image", files={"file": ("o.png", png_bytes(), "image/png")}).json()["uncertain"] is True
+    use_fake(0.5)
+    assert client.post("/predict/image", files={"file": ("o.png", png_bytes(), "image/png")}).json()["uncertain"] is False
+
+
+def test_response_contains_ai_disclaimer(client):
+    use_fake(0.9)
+    body = client.post("/predict/image", files={"file": ("oiseau.png", png_bytes(), "image/png")}).json()
+    assert "intelligence artificielle" in body["disclaimer"]

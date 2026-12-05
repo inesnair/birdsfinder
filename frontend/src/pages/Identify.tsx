@@ -6,10 +6,12 @@ import { readPhotoMetadata, type PhotoMetadata } from "../lib/exif";
 import { loadImage } from "../lib/image";
 import type { RegionModel } from "../lib/manifest";
 import { canCorrect } from "../lib/backend";
-import { useApp, zoneIn, zoneShortName } from "../state/app";
+import { useApp, zoneShortName } from "../state/app";
 import { pct } from "../components/format";
 import { SaveObservation } from "../components/SaveObservation";
 import { CorrectionForm } from "../components/CorrectionForm";
+import { ChatMode } from "../components/ChatMode";
+import { AiDisclaimer } from "../components/AiDisclaimer";
 
 export interface PickedPhoto {
   file: File;
@@ -23,7 +25,7 @@ export interface PickedPhoto {
 type Status =
   | { kind: "idle" }
   | { kind: "working"; progress: Progress | null; needsDownload: boolean }
-  | { kind: "done"; predictions: Prediction[]; model: RegionModel }
+  | { kind: "done"; isBird: boolean; predictions: Prediction[]; model: RegionModel }
   | { kind: "error"; message: string };
 
 export function Identify() {
@@ -32,6 +34,7 @@ export function Identify() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [panel, setPanel] = useState<"save" | "correct" | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [chat, setChat] = useState(false); // mode chat ouvert à la main (sans photo, ou « il y a bien un oiseau »)
   const cameraInput = useRef<HTMLInputElement>(null);
   const galleryInput = useRef<HTMLInputElement>(null);
   const onPhone = isPhoneOrTablet();
@@ -44,14 +47,15 @@ export function Identify() {
     if (!photo || !region) return;
     const id = ++runId.current;
     setPanel(null);
+    setChat(false);
     (async () => {
       const needsDownload = !(await isModelCached(region));
       setStatus({ kind: "working", progress: null, needsDownload });
       try {
-        const predictions = await classify(region, photo.img, photo.file, (progress) => {
+        const { isBird, predictions } = await classify(region, photo.img, photo.file, (progress) => {
           if (runId.current === id) setStatus({ kind: "working", progress, needsDownload });
         });
-        if (runId.current === id) setStatus({ kind: "done", predictions, model: region });
+        if (runId.current === id) setStatus({ kind: "done", isBird, predictions, model: region });
       } catch (e) {
         if (runId.current === id) setStatus({ kind: "error", message: (e as Error).message });
       }
@@ -78,6 +82,7 @@ export function Identify() {
     setPhoto(null);
     setStatus({ kind: "idle" });
     setPanel(null);
+    setChat(false);
   };
 
   if (manifestError) {
@@ -92,8 +97,13 @@ export function Identify() {
 
   const otherZone = regions.find((r) => r.id !== region?.id);
   const done = status.kind === "done" ? status : null;
+  const notBird = !!done && !done.isBird;
   const top = done?.predictions[0];
+  // Seuil de bascule : sous 50 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
   const uncertain = !!top && top.confidence < config.uncertainThreshold;
+  // Le mode chat a besoin de l'API (version en ligne ONNX : pas de chat, on garde l'ancien affichage)
+  const chatAvailable = config.inference === "api";
+  const switchToChat = chatAvailable && uncertain;
 
   return (
     <section className="page identify">
@@ -132,6 +142,11 @@ export function Identify() {
                   {onPhone ? "Choisir dans la galerie" : "Importer une photo"}
                 </button>
                 <p className="hint">Un oiseau bien visible, le plus grand possible dans l'image.</p>
+                {chatAvailable && (
+                  <button type="button" className="btn ghost" onClick={() => setChat(true)}>
+                    Pas de photo ? Décrire l'oiseau
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -183,7 +198,41 @@ export function Identify() {
             </div>
           )}
 
-          {done && top && (
+          {notBird && !chat && (
+            <div className="notice signal">
+              <p>
+                <strong>Je ne vois pas d'oiseau sur cette photo.</strong> Essaie avec une photo où l'oiseau est
+                bien visible et assez grand dans l'image.
+              </p>
+              {chatAvailable && (
+                <button type="button" className="btn secondary" onClick={() => setChat(true)}>
+                  Il y a bien un oiseau : le décrire
+                </button>
+              )}
+            </div>
+          )}
+
+          {region && (chat || (done?.isBird && switchToChat)) && (
+            <>
+              {switchToChat && top && !chat && (
+                <div className="notice signal">
+                  <p>
+                    <strong>Je ne suis pas assez sûr de moi</strong> ({top.species.fr} à {pct(top.confidence)}, sous le
+                    seuil de 50 %). Réponds à quelques questions pour m'aider.
+                  </p>
+                  {otherZone && (
+                    <button type="button" className="btn ghost small" onClick={() => setRegion(otherZone.id)}>
+                      Essayer plutôt le modèle {zoneShortName(otherZone.id)}
+                    </button>
+                  )}
+                </div>
+              )}
+              <h2>Décris l'oiseau</h2>
+              <ChatMode region={region} />
+            </>
+          )}
+
+          {done?.isBird && top && !switchToChat && !chat && (
             <>
               <article className={`specimen${uncertain ? " uncertain" : ""}`} aria-label="Résultat de l'identification">
                 <div className="specimen-head">
@@ -212,26 +261,13 @@ export function Identify() {
                   </ol>
                 )}
               </article>
-
               {uncertain && (
                 <div className="notice signal">
-                  <p>
-                    <strong>Je ne suis pas sûr de moi.</strong> Cet oiseau n'est peut-être pas parmi les{" "}
-                    {done.model.classes.length} espèces que je connais {zoneIn(done.model.id)}, ou la photo est
-                    difficile (oiseau petit, flou, à contre-jour).
-                  </p>
-                  <div className="row-actions">
-                    {otherZone && (
-                      <button type="button" className="btn secondary" onClick={() => setRegion(otherZone.id)}>
-                        Essayer le modèle {zoneShortName(otherZone.id)}
-                      </button>
-                    )}
-                    <a className="btn ghost" href="#/especes">
-                      Voir les espèces connues
-                    </a>
-                  </div>
+                  <p><strong>Je ne suis pas sûr de moi</strong> (moins de 50 %). La photo est peut-être difficile, ou
+                    l'oiseau ne fait pas partie des espèces que je connais.</p>
                 </div>
               )}
+              <AiDisclaimer />
 
               {!user && (
                 <div className="notice plain">
@@ -267,7 +303,7 @@ export function Identify() {
             </>
           )}
 
-          {status.kind === "idle" && !photo && region && (
+          {status.kind === "idle" && !photo && region && !chat && (
             <aside className="howto">
               <h2>Ce que je sais faire</h2>
               <p>

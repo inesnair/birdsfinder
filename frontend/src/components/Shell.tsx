@@ -61,6 +61,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         <a href="#/a-propos">Comment ça marche</a>
         <a href="#/confidentialite">Confidentialité</a>
         <span>Projet de formation Alyra, 2026</span>
+        <span>Résultats générés par une IA, sans garantie d'exactitude</span>
       </footer>
 
       <nav className="tabbar" aria-label="Navigation principale">

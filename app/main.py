@@ -14,7 +14,7 @@ from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from app import chat as chat_mode
-from app import config, inference
+from app import bird_filter, config, inference
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("birdsfinder")
@@ -37,7 +37,7 @@ if (config.FRONTEND_DIST / "index.html").exists():
             app.mount(f"/{sub}", StaticFiles(directory=config.FRONTEND_DIST / sub), name=f"front-{sub}")
 
 # Compteurs simples pour le monitoring (consultables sur /stats).
-STATS = {"image_requests": 0, "uncertain": 0, "total_latency_ms": 0.0, "by_region": {}, "chat_requests": 0}
+STATS = {"image_requests": 0, "not_bird": 0, "uncertain": 0, "total_latency_ms": 0.0, "by_region": {}, "chat_requests": 0}
 
 
 # ---------- Schémas (contrat de l'API) ----------
@@ -50,9 +50,12 @@ class SpeciesScore(BaseModel):
 
 class ImagePredictionResponse(BaseModel):
     region: str  # zone dont le modèle a répondu (antilles, europe)
-    predictions: list[SpeciesScore]
-    uncertain: bool
+    is_bird: bool  # verdict du pré-filtre
+    bird_score: float  # probabilité qu'il y ait un oiseau (pré-filtre MobileNet ImageNet)
+    predictions: list[SpeciesScore]  # vide si ce n'est pas un oiseau
+    uncertain: bool  # top 1 sous le seuil de bascule -> le front passe en mode chat
     suggestion: str | None = None
+    disclaimer: str = config.AI_DISCLAIMER
 
 
 class ChatRequest(BaseModel):
@@ -77,6 +80,7 @@ class ChatResponse(BaseModel):
     nb_reponses: int                       # réponses utiles (hors « je ne sais pas »)
     message: str
     gains: dict[str, float]                # gain d'information de chaque question encore possible (en bits)
+    disclaimer: str = config.AI_DISCLAIMER
 
 
 # ---------- Dépendances : la zone et son modèle (remplaçables dans les tests) ----------
@@ -95,6 +99,15 @@ def predictor_dependency(region: str = Depends(region_dependency)):
         return inference.get_predictor(region)
     except inference.ModelNotAvailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+def bird_filter_dependency():
+    """Renvoie la fonction qui calcule le score oiseau (remplacée par une fausse dans les tests)."""
+    try:
+        bird_filter._load()
+    except bird_filter.FilterNotAvailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return bird_filter.bird_score
 
 
 def chat_engine_dependency(region: str = Depends(region_dependency)):
@@ -180,6 +193,7 @@ def stats():
     n = STATS["image_requests"]
     return {
         "image_requests": n,
+        "not_bird": STATS["not_bird"],
         "uncertain_predictions": STATS["uncertain"],
         "avg_latency_ms": round(STATS["total_latency_ms"] / n, 1) if n else None,
         "by_region": STATS["by_region"],
@@ -192,8 +206,13 @@ async def predict_image(
     file: UploadFile = File(...),
     region: str = Depends(region_dependency),
     predictor=Depends(predictor_dependency),
+    bird_score=Depends(bird_filter_dependency),
 ):
     """Use case 1 : une photo -> les espèces les plus probables avec un pourcentage de confiance.
+
+    1. Pré-filtre : si ce n'est pas un oiseau, on s'arrête là (pas de nom d'espèce inventé).
+    2. CNN de la zone : top 3 des espèces.
+    3. Si le top 1 est sous le seuil de bascule (50 %), `uncertain: true` : le front passe en mode chat.
 
     `?region=antilles` ou `?region=europe` choisit le modèle (par défaut : DEFAULT_REGION).
     """
@@ -209,26 +228,42 @@ async def predict_image(
         raise HTTPException(status_code=400, detail="Image illisible.") from exc
 
     start = time.perf_counter()
+    STATS["image_requests"] += 1
+    STATS["by_region"][region] = STATS["by_region"].get(region, 0) + 1
+
+    # 1. Pré-filtre : est-ce un oiseau ?
+    score = await run_in_threadpool(bird_score, image)
+    if not bird_filter.is_bird(score):
+        STATS["not_bird"] += 1
+        STATS["total_latency_ms"] += (time.perf_counter() - start) * 1000
+        logger.info("predict region=%s pas un oiseau (score=%.3f)", region, score)
+        return ImagePredictionResponse(
+            region=region, is_bird=False, bird_score=round(score, 4), predictions=[], uncertain=False,
+            suggestion="Je ne vois pas d'oiseau sur cette photo. Essaie une photo où l'oiseau est bien visible.",
+        )
+
+    # 2. Espèce
     predictions = await run_in_threadpool(predictor.predict, image, config.TOP_K)
     latency_ms = (time.perf_counter() - start) * 1000
 
+    # 3. Seuil de bascule vers le mode chat
     uncertain = predictions[0].confidence < config.CONFIDENCE_THRESHOLD
-    STATS["image_requests"] += 1
     STATS["uncertain"] += int(uncertain)
     STATS["total_latency_ms"] += latency_ms
-    STATS["by_region"][region] = STATS["by_region"].get(region, 0) + 1
     logger.info("predict region=%s top1=%s conf=%.3f latency_ms=%.0f", region, predictions[0].species_id,
                 predictions[0].confidence, latency_ms)
 
     return ImagePredictionResponse(
         region=region,
+        is_bird=True,
+        bird_score=round(score, 4),
         predictions=[
             SpeciesScore(species_id=p.species_id, name_fr=p.name_fr,
                          scientific_name=p.scientific_name, confidence=round(p.confidence, 4))
             for p in predictions
         ],
         uncertain=uncertain,
-        suggestion="Confiance faible : décris l'oiseau en mode chat (POST /chat) pour affiner." if uncertain else None,
+        suggestion="Moins de 50 % de confiance : décris l'oiseau en mode chat (POST /chat)." if uncertain else None,
     )
 
 

@@ -13,8 +13,12 @@ export const config = {
   controllerName: (env.VITE_CONTROLLER_NAME as string) || "Inès (projet BirdsFinder, formation Alyra)",
   contactEmail: (env.VITE_CONTACT_EMAIL as string) || "",
   baseUrl: (env.BASE_URL as string) || "/",
-  /** En dessous de cette confiance, l'appli dit qu'elle n'est pas sûre (même seuil que l'API). */
+  /** Seuil de bascule : en dessous de 50 % pour la 1re espèce, on passe en mode chat (même seuil que l'API). */
   uncertainThreshold: 0.5,
+  /** Mention de transparence (AI Act, art. 50), identique à celle renvoyée par l'API. */
+  aiDisclaimer:
+    "Réponse générée automatiquement par une intelligence artificielle. Elle peut être inexacte : " +
+    "vérifie avec un guide d'identification ou une association naturaliste avant de t'y fier.",
 };
 
 /** Sans Supabase configuré, les comptes et l'ornithotèque restent sur l'appareil (mode démo). */

@@ -26,7 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
+      # node_modules a été versionné depuis Windows : on le réinstalle proprement pour Linux
+      - run: rm -rf node_modules && npm ci
       - run: npm run build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/

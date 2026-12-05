@@ -907,3 +907,19 @@ textarea {
     transition: none !important;
   }
 }
+
+/* ---------- Mode chat et mention IA ---------- */
+.chat-message {
+  font-weight: 600;
+}
+.chat-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.ai-disclaimer {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
