@@ -1,8 +1,5 @@
 """
-ÉTAPE 3 — Use case 1 : "voici une photo, quel oiseau est-ce ?"
-
-Usage :
-    python -m src.predict photo.jpg --ckpt runs/resnet18/best.pt
+Use case 1 : "voici une photo, quel oiseau est-ce ?"
 
 Affiche les 3 espèces les plus probables avec un pourcentage de confiance.
 Le pourcentage vient du softmax : il transforme les scores du modèle en probabilités
@@ -17,7 +14,7 @@ from PIL import Image
 
 from src.common import build_model, eval_transform
 
-CONFIDENCE_THRESHOLD = 0.50  # en dessous, on dira "je ne suis pas sûr" -> bascule vers le chat
+CONFIDENCE_THRESHOLD = 0.80  # <80% on bascule vers le chat
 
 
 def load_model(ckpt_path, device="cpu"):

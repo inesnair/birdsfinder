@@ -1,261 +1,262 @@
 """
-ÉTAPE 2 — Fine-tuner un CNN pré-entraîné sur nos oiseaux.
-Couvre le Bloc 05 : C1 (images -> tenseurs), C2 (comparer des architectures),
-C3 (entraîner en optimisant une loss).
+Script d'entrainement pour le réutiliser dans les 2 dataset antille et métropole
+Idée : je pars d'un réseau déjà entraîné sur ImageNet (1,2 million de photos) et je
+lui apprends à reconnaître MES espèces d'oiseaux.».
 
-Usage (exemples) :
-    python -m src.train_cnn --model resnet18 --epochs 12
-    python -m src.train_cnn --model efficientnet_b0 --epochs 12
-    python -m src.train_cnn --model convnext_tiny --epochs 12 --mlflow
+Le script fait 6 étapes, dans l'ordre :
+  1. lire les photos et les découper en 3 jeux (train / validation / test)
+  2. préparer le modèle (on remplace sa dernière couche)
+  3. phase 1 : entraîner seulement la nouvelle dernière couche (le reste est « gelé »)
+  4. phase 2 : entraîner tout le réseau, plus doucement (le « fine-tuning »)
+  5. évaluer une seule fois sur le test (photos jamais vues)
+  6. enregistrer les résultats (modèle, scores, courbes, matrice de confusion)
 
-Lance les 2-3 modèles avec les MÊMES réglages : c'est ta comparaison C2.
-Résultats dans runs/<modèle>/ : best.pt, history.json, curves.png, confusion_matrix.png, metrics.json
+Commande (depuis le dossier birdsfinder) :
+    python -m src.train_cnn --model convnext_tiny --epochs 12 --seed 42 --data dossier_photos --out runs --mlflow
 """
 import argparse
 import json
 import random
-import time
 from pathlib import Path
 
 import matplotlib
 import numpy as np
 import torch
 import torch.nn as nn
-from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay, classification_report
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, transforms
 
 from src.common import IMAGENET_MEAN, IMAGENET_STD, IMG_SIZE, MODEL_NAMES, build_model, eval_transform
 
-matplotlib.use("Agg")
+matplotlib.use("Agg")  # pour dessiner les graphiques dans des fichiers, sans fenêtre
 import matplotlib.pyplot as plt  # noqa: E402
 
+# ---------------------------------------------------------------------------
+# Réglages : les mêmes pour tous les modèles comparés (sinon la comparaison n'est pas juste)
+# ---------------------------------------------------------------------------
+BATCH = 32           # nombre de photos traitées d'un coup
+LR = 0.001           # learning rate (taille des corrections) de la phase 1 ; divisé par 10 en phase 2
+EPOQUES_GELEES = 3   # phase 1 : pendant 3 époques, seule la nouvelle dernière couche apprend
+PATIENCE = 4         # early stopping : on arrête après 4 époques sans progrès en validation
 
-def set_seed(seed):
-    """Fixer les graines aléatoires = résultats reproductibles (important pour comparer)."""
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
+parser = argparse.ArgumentParser()
+parser.add_argument("--data", default="data/raw", help="dossier des photos, 1 sous-dossier par espèce")
+parser.add_argument("--model", default="resnet18", choices=MODEL_NAMES)
+parser.add_argument("--epochs", type=int, default=12, help="nombre maximum d'époques")
+parser.add_argument("--seed", type=int, default=42, help="graine du hasard (résultats reproductibles)")
+parser.add_argument("--out", default="runs", help="dossier où enregistrer les résultats")
+parser.add_argument("--mlflow", action="store_true", help="enregistrer l'expérience dans MLflow")
+args = parser.parse_args()
+
+# Graine : même graine = même découpage et mêmes tirages au hasard = mêmes résultats
+random.seed(args.seed)
+np.random.seed(args.seed)
+torch.manual_seed(args.seed)
+
+device = "cuda" if torch.cuda.is_available() else "cpu"  # cuda = carte graphique (GPU), bien plus rapide
+dossier = Path(args.out) / args.model
+dossier.mkdir(parents=True, exist_ok=True)
+print(f"Appareil : {device} | modèle : {args.model}")
 
 
-def train_transform():
+# ---------------------------------------------------------------------------
+# 1. LES DONNÉES : photos -> nombres, découpées en 3 jeux
+# ---------------------------------------------------------------------------
+# ImageFolder lit dossier/<espèce>/*.jpg : le nom du sous-dossier devient l'étiquette.
+# Les espèces sont numérotées dans l'ordre alphabétique (0, 1, 2...).
+photos = datasets.ImageFolder(args.data)
+especes = photos.classes
+etiquettes = photos.targets
+print(f"{len(etiquettes)} photos, {len(especes)} espèces")
+
+# Découpage 70 % train / 15 % validation / 15 % test.
+# « stratify » = chaque espèce garde la même proportion dans les 3 jeux.
+# ⚠️ export_onnx.py et le notebook 03 refont exactement ce découpage : ne pas le modifier.
+numeros = list(range(len(etiquettes)))
+train_ids, reste_ids = train_test_split(numeros, test_size=0.30, stratify=etiquettes, random_state=args.seed)
+reste_etiquettes = [etiquettes[i] for i in reste_ids]
+val_ids, test_ids = train_test_split(reste_ids, test_size=0.50, stratify=reste_etiquettes, random_state=args.seed)
+
+# Transformations pour le TRAIN : « augmentation de données ».
+# À chaque époque, la même photo est un peu différente (recadrée, retournée, plus ou moins lumineuse) :
+# le modèle apprend moins « par cœur ». Puis : photo -> tableau de 3 x 224 x 224 nombres, normalisés.
+transfo_train = transforms.Compose([
+    transforms.RandomResizedCrop(IMG_SIZE, scale=(0.6, 1.0)),
+    transforms.RandomHorizontalFlip(),
+    transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+])
+# Validation et test : aucune transformation au hasard (on veut des mesures stables).
+# C'est aussi le traitement que l'API applique à la photo d'un utilisateur.
+transfo_eval = eval_transform()
+
+train_set = Subset(datasets.ImageFolder(args.data, transform=transfo_train), train_ids)
+val_set = Subset(datasets.ImageFolder(args.data, transform=transfo_eval), val_ids)
+test_set = Subset(datasets.ImageFolder(args.data, transform=transfo_eval), test_ids)
+
+# Les DataLoader servent les photos par paquets de 32 (le train est mélangé à chaque époque)
+train_loader = DataLoader(train_set, batch_size=BATCH, shuffle=True, num_workers=2)
+val_loader = DataLoader(val_set, batch_size=BATCH, num_workers=2)
+test_loader = DataLoader(test_set, batch_size=BATCH, num_workers=2)
+print(f"train = {len(train_set)} | validation = {len(val_set)} | test = {len(test_set)}")
+
+
+# ---------------------------------------------------------------------------
+# 2. LE MODÈLE : transfer learning
+# ---------------------------------------------------------------------------
+# build_model (src/common.py) charge le réseau pré-entraîné sur ImageNet et remplace sa dernière
+# couche (1000 catégories ImageNet) par une couche neuve à 10 sorties, une par espèce : la « tête ».
+model, tete = build_model(args.model, len(especes))
+model = model.to(device)
+
+# La loss = la mesure d'erreur que l'entraînement fait baisser.
+# CrossEntropy : la loss standard pour classer en plusieurs catégories.
+loss_fn = nn.CrossEntropyLoss()
+
+
+def une_epoque(loader, optimizer=None):
+    """Passe une fois sur toutes les photos du loader et renvoie (loss, accuracy, top-3).
+
+    Avec un optimizer : le modèle APPREND (train).
+    Sans optimizer : on MESURE seulement, les poids ne bougent pas (validation, test).
     """
-    Augmentation de données : à chaque époque, la même photo est légèrement modifiée
-    (recadrage, miroir, luminosité). Le modèle voit "plus" de variété et mémorise moins
-    les images par cœur (= moins de surapprentissage / overfitting).
-    """
-    return transforms.Compose([
-        transforms.RandomResizedCrop(IMG_SIZE, scale=(0.6, 1.0)),
-        transforms.RandomHorizontalFlip(),
-        transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
-        transforms.ToTensor(),
-        transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
-    ])
+    apprendre = optimizer is not None
+    model.train(apprendre)
+    somme_loss, bons, bons_top3, total = 0.0, 0, 0, 0
+    with torch.set_grad_enabled(apprendre):
+        for images, vraies in loader:                # un paquet de 32 photos et leurs vraies espèces
+            images, vraies = images.to(device), vraies.to(device)
+            scores = model(images)                   # a) le modèle donne un score par espèce
+            loss = loss_fn(scores, vraies)           # b) on mesure l'erreur
+            if apprendre:
+                optimizer.zero_grad()                # c) on efface les calculs du paquet précédent
+                loss.backward()                      # d) rétropropagation : la part de chaque poids dans l'erreur
+                optimizer.step()                     # e) on corrige un peu chaque poids
+            top3 = scores.topk(3, dim=1).indices     # les 3 espèces les mieux notées
+            bons += (top3[:, 0] == vraies).sum().item()
+            bons_top3 += (top3 == vraies.unsqueeze(1)).any(dim=1).sum().item()
+            somme_loss += loss.item() * len(images)
+            total += len(images)
+    return somme_loss / total, bons / total, bons_top3 / total
 
 
-def set_backbone_trainable(model, head, trainable):
-    """Geler (False) ou dégeler (True) le corps du réseau. La tête reste toujours entraînable."""
-    for p in model.parameters():
-        p.requires_grad = trainable
-    for p in head.parameters():
-        p.requires_grad = True
+if args.mlflow:
+    import mlflow
+    mlflow.set_experiment("birdsfinder-cnn")
+    mlflow.start_run(run_name=args.model)
+    mlflow.log_params({"model": args.model, "epochs": args.epochs, "seed": args.seed, "batch": BATCH,
+                       "lr": LR, "epoques_gelees": EPOQUES_GELEES, "patience": PATIENCE,
+                       "n_classes": len(especes), "n_train": len(train_set)})
 
 
-def run_epoch(model, loader, criterion, device, k, optimizer=None):
-    """
-    Une époque = un passage complet sur toutes les images du loader.
-    Si un optimizer est fourni -> mode ENTRAÎNEMENT (les poids sont mis à jour).
-    Sinon -> mode ÉVALUATION (on mesure seulement, on ne touche pas aux poids).
-    """
-    training = optimizer is not None
-    model.train(training)
-    total_loss, correct, correct_topk, n = 0.0, 0, 0, 0
-    with torch.set_grad_enabled(training):
-        for x, y in loader:                      # un "batch" = un petit paquet d'images
-            x, y = x.to(device), y.to(device)
-            logits = model(x)                    # 1) le modèle prédit (scores par classe)
-            loss = criterion(logits, y)          # 2) on mesure l'erreur (loss)
-            if training:
-                optimizer.zero_grad()            # 3) on remet les gradients à zéro
-                loss.backward()                  # 4) rétropropagation : "qui est responsable de l'erreur ?"
-                optimizer.step()                 # 5) on corrige légèrement les poids
-            total_loss += loss.item() * x.size(0)
-            top = logits.topk(k, dim=1).indices
-            correct += (top[:, 0] == y).sum().item()
-            correct_topk += (top == y.unsqueeze(1)).any(dim=1).sum().item()
-            n += x.size(0)
-    return total_loss / n, correct / n, correct_topk / n
+# ---------------------------------------------------------------------------
+# 3 et 4. L'ENTRAÎNEMENT, en 2 phases
+# ---------------------------------------------------------------------------
+# Phase 1 : on GÈLE le réseau (ses poids ne bougent plus) et seule la tête apprend.
+# Pourquoi : la tête part au hasard ; ses grosses erreurs du début abîmeraient le reste du réseau.
+for poids in model.parameters():
+    poids.requires_grad = False
+for poids in tete.parameters():
+    poids.requires_grad = True
+optimizer = torch.optim.AdamW(tete.parameters(), lr=LR)
 
+historique = {"train_loss": [], "train_acc": [], "val_loss": [], "val_acc": [], "val_topk": []}
+meilleure_acc, meilleure_epoque, epoques_sans_progres = -1.0, 0, 0
 
-@torch.no_grad()
-def predict_all(model, loader, device):
-    model.eval()
-    y_true, y_pred = [], []
-    for x, y in loader:
-        y_pred += model(x.to(device)).argmax(1).cpu().tolist()
-        y_true += y.tolist()
-    return y_true, y_pred
+for epoque in range(args.epochs):
+    # Phase 2 (à partir de la 4e époque) : on DÉGÈLE tout le réseau, avec un learning rate 10 fois
+    # plus petit, pour ajuster finement ce qu'il a appris sur ImageNet à nos oiseaux : le fine-tuning.
+    if epoque == EPOQUES_GELEES:
+        print(">>> Phase 2 : on dégèle tout le réseau (fine-tuning)")
+        for poids in model.parameters():
+            poids.requires_grad = True
+        optimizer = torch.optim.AdamW(model.parameters(), lr=LR / 10)
 
+    train_loss, train_acc, _ = une_epoque(train_loader, optimizer)   # le modèle apprend
+    val_loss, val_acc, val_top3 = une_epoque(val_loader)              # on mesure, sans apprendre
 
-def plot_curves(history, path):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    axes[0].plot(history["train_loss"], label="train")
-    axes[0].plot(history["val_loss"], label="validation")
-    axes[0].set_title("Loss (plus bas = mieux)")
-    axes[0].set_xlabel("époque")
-    axes[0].legend()
-    axes[1].plot(history["train_acc"], label="train")
-    axes[1].plot(history["val_acc"], label="validation")
-    axes[1].set_title("Accuracy")
-    axes[1].set_xlabel("époque")
-    axes[1].legend()
-    fig.tight_layout()
-    fig.savefig(path, dpi=130)
-    plt.close(fig)
-
-
-def plot_confusion(y_true, y_pred, classes, path):
-    cm = confusion_matrix(y_true, y_pred, labels=range(len(classes)), normalize="true")
-    size = max(6, len(classes) * 0.28)
-    fig, ax = plt.subplots(figsize=(size, size))
-    im = ax.imshow(cm, cmap="Blues", vmin=0, vmax=1)
-    ax.set_xticks(range(len(classes)))
-    ax.set_yticks(range(len(classes)))
-    ax.set_xticklabels(classes, rotation=90, fontsize=6)
-    ax.set_yticklabels(classes, fontsize=6)
-    ax.set_xlabel("espèce prédite")
-    ax.set_ylabel("espèce réelle")
-    fig.colorbar(im, fraction=0.046)
-    fig.tight_layout()
-    fig.savefig(path, dpi=130)
-    plt.close(fig)
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/raw", help="dossier avec 1 sous-dossier par espèce")
-    ap.add_argument("--model", default="resnet18", choices=MODEL_NAMES)
-    ap.add_argument("--epochs", type=int, default=12)
-    ap.add_argument("--freeze_epochs", type=int, default=3,
-                    help="époques où seule la dernière couche est entraînée (phase 1)")
-    ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--lr", type=float, default=1e-3, help="learning rate de la phase 1")
-    ap.add_argument("--patience", type=int, default=4, help="early stopping")
-    ap.add_argument("--workers", type=int, default=2)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--no_pretrained", action="store_true", help="(tests uniquement) pas de poids ImageNet")
-    ap.add_argument("--mlflow", action="store_true", help="logger les expériences dans MLflow")
-    ap.add_argument("--out", default="runs")
-    args = ap.parse_args()
-
-    set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    out = Path(args.out) / args.model
-    out.mkdir(parents=True, exist_ok=True)
-    print(f"Appareil : {device} | modèle : {args.model}")
-
-    # ---------- 1) DONNÉES : images -> tenseurs (Bloc 05 C1) ----------
-    # ImageFolder lit data/raw/<espece>/*.jpg et utilise le nom du dossier comme étiquette.
-    probe = datasets.ImageFolder(args.data)
-    classes = probe.classes
-    targets = probe.targets
-    n_classes = len(classes)
-    print(f"{len(targets)} images, {n_classes} espèces")
-
-    # Découpage STRATIFIÉ 70 % train / 15 % validation / 15 % test (même proportion d'espèces partout)
-    idx = list(range(len(targets)))
-    train_idx, rest_idx = train_test_split(idx, test_size=0.30, stratify=targets, random_state=args.seed)
-    rest_targets = [targets[i] for i in rest_idx]
-    val_idx, test_idx = train_test_split(rest_idx, test_size=0.50, stratify=rest_targets, random_state=args.seed)
-
-    # train : avec augmentation / val et test : sans aléatoire (on veut des mesures stables)
-    train_ds = Subset(datasets.ImageFolder(args.data, transform=train_transform()), train_idx)
-    val_ds = Subset(datasets.ImageFolder(args.data, transform=eval_transform()), val_idx)
-    test_ds = Subset(datasets.ImageFolder(args.data, transform=eval_transform()), test_idx)
-    train_loader = DataLoader(train_ds, batch_size=args.batch, shuffle=True, num_workers=args.workers)
-    val_loader = DataLoader(val_ds, batch_size=args.batch, num_workers=args.workers)
-    test_loader = DataLoader(test_ds, batch_size=args.batch, num_workers=args.workers)
-    print(f"train={len(train_ds)} | val={len(val_ds)} | test={len(test_ds)}")
-
-    # ---------- 2) MODÈLE : transfer learning (Bloc 05 C2) ----------
-    model, head = build_model(args.model, n_classes, pretrained=not args.no_pretrained)
-    model.to(device)
-
-    # ---------- 3) LOSS : la mesure d'erreur qu'on cherche à minimiser (Bloc 05 C3) ----------
-    # CrossEntropyLoss = standard pour classer en plusieurs catégories.
-    criterion = nn.CrossEntropyLoss()
-    k = min(3, n_classes)
-
+    historique["train_loss"].append(train_loss)
+    historique["train_acc"].append(train_acc)
+    historique["val_loss"].append(val_loss)
+    historique["val_acc"].append(val_acc)
+    historique["val_topk"].append(val_top3)
+    print(f"époque {epoque + 1:2d}/{args.epochs} | train : loss {train_loss:.3f} acc {train_acc:.3f} | "
+          f"validation : loss {val_loss:.3f} acc {val_acc:.3f} top3 {val_top3:.3f}")
     if args.mlflow:
-        import mlflow
-        mlflow.set_experiment("birdsfinder-cnn")
-        mlflow.start_run(run_name=args.model)
-        mlflow.log_params({**vars(args), "n_classes": n_classes, "n_train": len(train_ds)})
+        mlflow.log_metrics({"train_loss": train_loss, "train_acc": train_acc, "val_loss": val_loss,
+                            "val_acc": val_acc, "val_topk": val_top3}, step=epoque)
 
-    # ---------- 4) BOUCLE D'ENTRAÎNEMENT ----------
-    # Phase 1 : on gèle le corps, on n'entraîne que la nouvelle tête (rapide, stable).
-    # Phase 2 : on dégèle tout avec un learning rate 10x plus petit pour AFFINER (fine-tuning).
-    history = {key: [] for key in ["train_loss", "train_acc", "val_loss", "val_acc", "val_topk"]}
-    best_acc, best_epoch, bad_epochs = -1.0, 0, 0
-    set_backbone_trainable(model, head, False)
-    optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
-    scheduler = None
-
-    for epoch in range(args.epochs):
-        if epoch == args.freeze_epochs:
-            print(">>> Phase 2 : on dégèle tout le réseau (fine-tuning)")
-            set_backbone_trainable(model, head, True)
-            optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr / 10)
-            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(1, args.epochs - epoch))
-
-        t0 = time.time()
-        tr_loss, tr_acc, _ = run_epoch(model, train_loader, criterion, device, k, optimizer)
-        va_loss, va_acc, va_topk = run_epoch(model, val_loader, criterion, device, k)
-        if scheduler:
-            scheduler.step()
-
-        for key, val in zip(history, [tr_loss, tr_acc, va_loss, va_acc, va_topk]):
-            history[key].append(val)
-        print(f"époque {epoch + 1:2d}/{args.epochs} | train loss {tr_loss:.3f} acc {tr_acc:.3f} | "
-              f"val loss {va_loss:.3f} acc {va_acc:.3f} top{k} {va_topk:.3f} | {time.time() - t0:.0f}s")
-        if args.mlflow:
-            mlflow.log_metrics({"train_loss": tr_loss, "train_acc": tr_acc, "val_loss": va_loss,
-                                "val_acc": va_acc, "val_topk": va_topk}, step=epoch)
-
-        # On garde le MEILLEUR modèle (sur la validation), pas forcément le dernier.
-        if va_acc > best_acc:
-            best_acc, best_epoch, bad_epochs = va_acc, epoch, 0
-            torch.save({"state_dict": model.state_dict(), "classes": classes,
-                        "model": args.model, "img_size": IMG_SIZE}, out / "best.pt")
-        else:
-            bad_epochs += 1
-            if bad_epochs >= args.patience and epoch >= args.freeze_epochs:
-                print(f"Early stopping : plus d'amélioration depuis {args.patience} époques.")
-                break
-
-    # ---------- 5) ÉVALUATION FINALE sur le TEST (images jamais vues) ----------
-    ckpt = torch.load(out / "best.pt", map_location=device)
-    model.load_state_dict(ckpt["state_dict"])
-    te_loss, te_acc, te_topk = run_epoch(model, test_loader, criterion, device, k)
-    y_true, y_pred = predict_all(model, test_loader, device)
-    report = classification_report(y_true, y_pred, labels=range(n_classes),
-                                   target_names=classes, output_dict=True, zero_division=0)
-    metrics = {"model": args.model, "best_epoch": best_epoch + 1, "val_acc": best_acc,
-               "test_loss": te_loss, "test_acc": te_acc, f"test_top{k}": te_topk,
-               "macro_f1": report["macro avg"]["f1-score"], "n_classes": n_classes}
-    (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
-    (out / "history.json").write_text(json.dumps(history, indent=2))
-    (out / "classification_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
-    plot_curves(history, out / "curves.png")
-    plot_confusion(y_true, y_pred, classes, out / "confusion_matrix.png")
-    if args.mlflow:
-        mlflow.log_metrics({"test_acc": te_acc, f"test_top{k}": te_topk, "macro_f1": metrics["macro_f1"]})
-        mlflow.log_artifacts(str(out))
-        mlflow.end_run()
-    print(f"\nTEST : accuracy {te_acc:.3f} | top{k} {te_topk:.3f} | macro-F1 {metrics['macro_f1']:.3f}")
-    print(f"Fichiers dans {out}/")
+    # Garde-fou 1 : on enregistre le MEILLEUR modèle (en validation), pas forcément le dernier
+    if val_acc > meilleure_acc:
+        meilleure_acc, meilleure_epoque, epoques_sans_progres = val_acc, epoque, 0
+        torch.save({"state_dict": model.state_dict(), "classes": especes,
+                    "model": args.model, "img_size": IMG_SIZE}, dossier / "best.pt")
+    else:
+        # Garde-fou 2 : early stopping, on arrête si la validation ne progresse plus
+        epoques_sans_progres += 1
+        if epoques_sans_progres >= PATIENCE and epoque >= EPOQUES_GELEES:
+            print(f"Early stopping : pas de progrès depuis {PATIENCE} époques.")
+            break
 
 
-if __name__ == "__main__":
-    main()
+# ---------------------------------------------------------------------------
+# 5. L'ÉVALUATION FINALE, une seule fois, sur le test (photos jamais vues)
+# ---------------------------------------------------------------------------
+# On recharge le meilleur modèle. Le test n'a servi à AUCUNE décision : c'est la note honnête.
+model.load_state_dict(torch.load(dossier / "best.pt", map_location=device)["state_dict"])
+test_loss, test_acc, test_top3 = une_epoque(test_loader)
+
+# Espèce prédite pour chaque photo de test (pour le rapport par espèce et la matrice de confusion)
+vraies_especes, especes_predites = [], []
+with torch.no_grad():
+    for images, vraies in test_loader:
+        especes_predites += model(images.to(device)).argmax(dim=1).cpu().tolist()
+        vraies_especes += vraies.tolist()
+rapport = classification_report(vraies_especes, especes_predites, labels=range(len(especes)),
+                                target_names=especes, output_dict=True, zero_division=0)
+
+
+# ---------------------------------------------------------------------------
+# 6. ENREGISTRER LES RÉSULTATS dans <out>/<modèle>/
+# ---------------------------------------------------------------------------
+metriques = {"model": args.model, "best_epoch": meilleure_epoque + 1, "val_acc": meilleure_acc,
+             "test_loss": test_loss, "test_acc": test_acc, "test_top3": test_top3,
+             "macro_f1": rapport["macro avg"]["f1-score"], "n_classes": len(especes)}
+(dossier / "metrics.json").write_text(json.dumps(metriques, indent=2))
+(dossier / "history.json").write_text(json.dumps(historique, indent=2))
+(dossier / "classification_report.json").write_text(json.dumps(rapport, indent=2, ensure_ascii=False))
+
+# Courbes d'apprentissage : loss et accuracy, train contre validation
+fig, (gauche, droite) = plt.subplots(1, 2, figsize=(11, 4))
+gauche.plot(historique["train_loss"], label="train")
+gauche.plot(historique["val_loss"], label="validation")
+gauche.set_title("Loss (plus bas = mieux)")
+droite.plot(historique["train_acc"], label="train")
+droite.plot(historique["val_acc"], label="validation")
+droite.set_title("Accuracy")
+for graphique in (gauche, droite):
+    graphique.set_xlabel("époque")
+    graphique.legend()
+fig.tight_layout()
+fig.savefig(dossier / "curves.png", dpi=130)
+
+# Matrice de confusion : ligne = vraie espèce, colonne = espèce prédite (en proportion de chaque ligne)
+fig, ax = plt.subplots(figsize=(8, 8))
+ConfusionMatrixDisplay.from_predictions(vraies_especes, especes_predites, labels=range(len(especes)),
+                                        display_labels=especes, normalize="true", cmap="Blues",
+                                        xticks_rotation=90, values_format=".2f", ax=ax)
+ax.set_xlabel("espèce prédite")
+ax.set_ylabel("espèce réelle")
+fig.tight_layout()
+fig.savefig(dossier / "confusion_matrix.png", dpi=130)
+
+if args.mlflow:
+    mlflow.log_metrics({"test_acc": test_acc, "test_top3": test_top3, "macro_f1": metriques["macro_f1"]})
+    mlflow.log_artifacts(str(dossier))
+    mlflow.end_run()
+
+print(f"\nTEST : accuracy {test_acc:.3f} | top3 {test_top3:.3f} | macro-F1 {metriques['macro_f1']:.3f}")
+print(f"Fichiers dans {dossier}/")
