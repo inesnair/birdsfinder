@@ -7,6 +7,7 @@ Usage (exemples) :
     python -m src.train_cnn --model resnet18 --epochs 12
     python -m src.train_cnn --model efficientnet_b0 --epochs 12
     python -m src.train_cnn --model convnext_tiny --epochs 12 --mlflow
+    python -m src.train_cnn --model convnext_tiny --epochs 12 --carbone   # + empreinte carbone (CodeCarbon)
 
 Lance les 2-3 modèles avec les MÊMES réglages : c'est ta comparaison C2.
 Résultats dans runs/<modèle>/ : best.pt, history.json, curves.png, confusion_matrix.png, metrics.json
@@ -147,6 +148,7 @@ def main():
     ap.add_argument("--no_pretrained", action="store_true", help="(tests uniquement) pas de poids ImageNet")
     ap.add_argument("--mlflow", action="store_true", help="logger les expériences dans MLflow")
     ap.add_argument("--out", default="runs")
+    ap.add_argument("--carbone", action="store_true", help="mesurer l'empreinte carbone avec CodeCarbon")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -193,6 +195,13 @@ def main():
         mlflow.start_run(run_name=args.model)
         mlflow.log_params({**vars(args), "n_classes": n_classes, "n_train": len(train_ds)})
 
+    # Empreinte carbone de l'entraînement (énergie GPU + CPU + RAM, convertie en CO2 selon le pays)
+    tracker = None
+    if args.carbone:
+        from codecarbon import EmissionsTracker
+        tracker = EmissionsTracker(project_name=f"birdsfinder-{args.model}", output_dir=str(out), log_level="error")
+        tracker.start()
+
     # ---------- 4) BOUCLE D'ENTRAÎNEMENT ----------
     # Phase 1 : on gèle le corps, on n'entraîne que la nouvelle tête (rapide, stable).
     # Phase 2 : on dégèle tout avec un learning rate 10x plus petit pour AFFINER (fine-tuning).
@@ -234,6 +243,11 @@ def main():
                 print(f"Early stopping : plus d'amélioration depuis {args.patience} époques.")
                 break
 
+    if tracker:
+        kg = tracker.stop()
+        energie = tracker.final_emissions_data.energy_consumed
+        print(f"Empreinte de l'entraînement : {kg * 1000:.1f} g CO2e, {energie * 1000:.1f} Wh")
+
     # ---------- 5) ÉVALUATION FINALE sur le TEST (images jamais vues) ----------
     ckpt = torch.load(out / "best.pt", map_location=device)
     model.load_state_dict(ckpt["state_dict"])
@@ -244,13 +258,17 @@ def main():
     metrics = {"model": args.model, "best_epoch": best_epoch + 1, "val_acc": best_acc,
                "test_loss": te_loss, "test_acc": te_acc, f"test_top{k}": te_topk,
                "macro_f1": report["macro avg"]["f1-score"], "n_classes": n_classes}
+    if tracker:
+        metrics["co2_g"] = round(kg * 1000, 2)
+        metrics["energie_wh"] = round(energie * 1000, 2)
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
     (out / "history.json").write_text(json.dumps(history, indent=2))
     (out / "classification_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     plot_curves(history, out / "curves.png")
     plot_confusion(y_true, y_pred, classes, out / "confusion_matrix.png")
     if args.mlflow:
-        mlflow.log_metrics({"test_acc": te_acc, f"test_top{k}": te_topk, "macro_f1": metrics["macro_f1"]})
+        mlflow.log_metrics({"test_acc": te_acc, f"test_top{k}": te_topk, "macro_f1": metrics["macro_f1"],
+                            **{c: metrics[c] for c in ("co2_g", "energie_wh") if c in metrics}})
         mlflow.log_artifacts(str(out))
         mlflow.end_run()
     print(f"\nTEST : accuracy {te_acc:.3f} | top{k} {te_topk:.3f} | macro-F1 {metrics['macro_f1']:.3f}")
