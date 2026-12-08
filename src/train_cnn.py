@@ -39,7 +39,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 BATCH = 32           # nombre de photos traitées d'un coup
 LR = 0.001           # learning rate (taille des corrections) de la phase 1 ; divisé par 10 en phase 2
 EPOQUES_GELEES = 3   # phase 1 : pendant 3 époques, seule la nouvelle dernière couche apprend
-PATIENCE = 5         # early stopping : on arrête après 4 époques sans progrès en validation
+PATIENCE = 4         # early stopping : on arrête après 4 époques sans progrès en validation
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data", default="data/raw", help="dossier des photos, 1 sous-dossier par espèce")
