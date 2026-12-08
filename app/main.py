@@ -80,6 +80,7 @@ class ChatResponse(BaseModel):
     nb_reponses: int                       # réponses utiles (hors « je ne sais pas »)
     message: str
     gains: dict[str, float]                # gain d'information de chaque question encore possible (en bits)
+    incoherences: list[str] = []           # réponses qui ne correspondent pas à la 1re espèce
     disclaimer: str = config.AI_DISCLAIMER
 
 
@@ -299,6 +300,7 @@ def chat(
         nb_reponses=result.nb_reponses,
         message=chat_mode.phrase(result),
         gains=result.gains,
+        incoherences=result.incoherences,
     )
 
 

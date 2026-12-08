@@ -31,8 +31,9 @@ TOP_K = int(os.getenv("TOP_K", "3"))                                   # nb d'es
 # Seuil de bascule : si la 1re espèce (top 1) a moins de 80 % de confiance, on passe en mode chat.
 # 50 % laissait passer des espèces inconnues (frégate prise pour un héron à 63 %).
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", "0.8"))
-# Pré-filtre (app/bird_filter.py) : en dessous de ce score, la photo n'est pas un oiseau
-BIRD_THRESHOLD = float(os.getenv("BIRD_THRESHOLD", "0.5"))
+# Pré-filtre (app/bird_filter.py) : en dessous de ce score, la photo n'est pas un oiseau.
+# 0,2 choisi après mesure : photos sans oiseau ≤ 0,025 (iguane, chien, ciel, clé, porte), vrais oiseaux ≥ 0,46 (ibis)
+BIRD_THRESHOLD = float(os.getenv("BIRD_THRESHOLD", "0.2"))
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "10"))
 
 # Mention de transparence (AI Act, art. 50) : renvoyée avec chaque résultat et affichée par le front
@@ -46,6 +47,9 @@ CHAT_MODEL_PATH = Path(os.getenv("CHAT_MODEL_PATH", BASE_DIR / "models" / "chat_
 CHAT_MODEL_PATH_EUROPE = Path(os.getenv("CHAT_MODEL_PATH_EUROPE", BASE_DIR / "models" / "chat_europe.joblib"))
 CHAT_STOP_THRESHOLD = float(os.getenv("CHAT_STOP_THRESHOLD", "0.8"))  # 1re espèce assez sûre : on s'arrête
 CHAT_MIN_GAIN = float(os.getenv("CHAT_MIN_GAIN", "0.02"))  # gain d'information minimal pour poser une question
+CHAT_MIN_REPONSES = int(os.getenv("CHAT_MIN_REPONSES", "3"))  # au moins 3 vraies réponses avant de conclure
+# Réponse donnée par moins de 10 % des observateurs de l'espèce (d'après les fiches) = elle ne lui correspond pas
+CHAT_SEUIL_INCOHERENCE = float(os.getenv("CHAT_SEUIL_INCOHERENCE", "0.10"))
 
 
 def region_files(region: str) -> tuple[Path, Path]:

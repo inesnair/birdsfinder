@@ -5,7 +5,8 @@ Le modèle (entraîné dans le notebook 03) est chargé depuis models/chat_<zone
   1. prédit les espèces les plus probables à partir des réponses déjà données ;
   2. choisit la question suivante : celle dont la réponse devrait le plus réduire
      l'incertitude (gain d'information = baisse attendue de l'entropie) ;
-  3. s'arrête quand la 1re espèce est assez sûre, ou quand plus aucune question n'aide.
+  3. s'arrête quand la 1re espèce est assez sûre (après au moins 3 réponses), ou quand plus aucune question n'aide ;
+  4. signale les réponses qui ne correspondent pas à l'espèce proposée (oiseau probablement inconnu).
 
 Aucun état n'est gardé côté serveur : le client renvoie toutes ses réponses à chaque tour.
 scikit-learn et joblib ne sont importés qu'au chargement du modèle (la CI s'en passe).
@@ -37,6 +38,7 @@ class ChatResult:
     gains: dict[str, float] = field(default_factory=dict)  # gain d'information de chaque question candidate
     termine: bool = False
     nb_reponses: int = 0
+    incoherences: list[str] = field(default_factory=list)  # réponses qui ne correspondent pas à la 1re espèce
 
 
 def entropie(p: np.ndarray) -> float:
@@ -102,13 +104,18 @@ class ChatEngine:
         predictions = [(self.especes[i], float(p[i])) for i in ordre]
 
         gains = {}
-        if p[ordre[0]] < seuil:
+        if p[ordre[0]] < seuil or len(utiles) < config.CHAT_MIN_REPONSES:
             gains = {a: round(self._gain(a, utiles, p), 4) for a in self.attributs if a not in posees}
         meilleure = max(gains, key=gains.get) if gains else None
         if meilleure is not None and gains[meilleure] < gain_min:
             meilleure = None
+
+        # Réponses rares chez la 1re espèce : signe d'un oiseau que le modèle ne connaît pas
+        espece = self.classes[ordre[0]]
+        incoherences = [f"« {v} »" for a, v in utiles.items()
+                        if self.frequences[a][espece][v] < config.CHAT_SEUIL_INCOHERENCE]
         return ChatResult(predictions=predictions, question=meilleure, gains=gains,
-                          termine=meilleure is None, nb_reponses=len(utiles))
+                          termine=meilleure is None, nb_reponses=len(utiles), incoherences=incoherences)
 
 
 @lru_cache(maxsize=4)
@@ -134,6 +141,10 @@ def phrase(result: ChatResult) -> str:
         return "Réponds à quelques questions, je cherche l'oiseau avec toi."
     espece, p = result.predictions[0]
     pct = round(p * 100)
+    if result.termine and result.incoherences:
+        return (f"Aucune des {len(result.predictions)} espèces que je connais ne correspond à toutes tes réponses. "
+                f"La plus proche est {espece['fr']} ({pct} %), mais ces réponses ne lui correspondent pas : "
+                f"{', '.join(result.incoherences)}. C'est sans doute un oiseau que je ne connais pas.")
     if result.termine:
-        return f"C'est probablement un(e) {espece['fr']} ({pct} %)."
+        return f"Parmi les {len(result.predictions)} espèces que je connais, c'est probablement un(e) {espece['fr']} ({pct} %)."
     return f"Pour l'instant je pense à {espece['fr']} ({pct} %). Une question pour affiner :"

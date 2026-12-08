@@ -69,7 +69,7 @@ Pour obtenir ces fichiers : entraîner le modèle (voir `docs/guide_deep_learnin
 | `GET /regions` | Zones proposées (Antilles, Europe) et disponibilité de leur modèle |
 | `POST /predict/image?region=europe` | Photo (multipart `file`) → top-3 espèces, confiance, drapeau `uncertain` (`region` optionnel : `antilles` ou `europe`) |
 | `GET /chat/questions?region=antilles` | Les 12 questions du mode chat et leurs réponses possibles |
-| `POST /chat?region=antilles` | Corps `{"reponses": {"couleur_dessus": "noir", ...}}` → top-3 espèces, confiance, question suivante (`termine: true` quand c'est sûr) |
+| `POST /chat?region=antilles` | Corps `{"reponses": {"couleur_dessus": "noir", ...}}` → top-3 espèces, confiance, question suivante (`termine: true` quand c'est sûr, après au moins 3 réponses) ; `incoherences` liste les réponses qui ne correspondent pas à l'espèce proposée (oiseau probablement inconnu) |
 | `GET /stats` | Compteurs simples : nb de requêtes (total et par zone), prédictions incertaines, latence moyenne |
 
 Exemple :
@@ -80,7 +80,7 @@ curl -X POST "http://localhost:8000/predict/image?region=europe" -F "file=@ma_ph
 
 `POST /predict/image` suit 3 étapes :
 
-1. **Pré-filtre « est-ce un oiseau ? »** (`app/bird_filter.py`) : un MobileNetV3 pré-entraîné sur ImageNet, utilisé tel quel, additionne les probabilités de ses 59 classes d'oiseaux. Sous `BIRD_THRESHOLD` (0,5), la réponse contient `"is_bird": false` et aucune espèce (une photo de ciel ne devient plus « une pie à 20 % »).
+1. **Pré-filtre « est-ce un oiseau ? »** (`app/bird_filter.py`) : un MobileNetV3 pré-entraîné sur ImageNet, utilisé tel quel, additionne les probabilités de ses 59 classes d'oiseaux. Sous `BIRD_THRESHOLD` (0,2, choisi après mesure : photos sans oiseau ≤ 0,025, ibis 0,46), la réponse contient `"is_bird": false` et aucune espèce (une photo de ciel ne devient plus « une pie à 20 % »).
 2. **CNN de la zone** : top 3 des espèces.
 3. **Seuil de bascule** : si la 1re espèce a moins de `CONFIDENCE_THRESHOLD` (0,8), la réponse contient `"uncertain": true` et le front passe en mode chat.
 

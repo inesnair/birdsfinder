@@ -108,3 +108,12 @@ def test_missing_chat_model_gives_503(monkeypatch, tmp_path):
     response = TestClient(app).post("/chat?region=europe", json={"reponses": {}})
     assert response.status_code == 503
     assert "notebook 03" in response.json()["detail"]
+
+
+def test_chat_signale_les_reponses_incoherentes():
+    engine = chat_mode.ChatEngine(fake_artefact())
+    engine.frequences["taille"]["B"]["> 40 cm (héron)"] = 0.01   # l'oiseau B n'est presque jamais grand
+    result = engine.tour({"couleur_dessus": "gris", "taille": "> 40 cm (héron)"})
+    assert result.predictions[0][0]["id"] == "B"
+    assert result.incoherences == ["« > 40 cm (héron) »"]
+    assert "ne lui correspondent pas" in chat_mode.phrase(result)
