@@ -82,7 +82,7 @@ Quand quelqu'un clique « Demander un compte professionnel » :
 !python -m src.supabase_admin approve-pro adresse@exemple.fr
 ```
 
-⚠️ **Projet gratuit = mise en pause après 7 jours sans activité.** Avant une démo ou la soutenance, ouvre le tableau de
+**Attention : projet gratuit = mise en pause après 7 jours sans activité.** Avant une démo ou la soutenance, ouvre le tableau de
 bord Supabase la veille (bouton **Resume project** si besoin). Plan B : le mode démo.
 
 ---

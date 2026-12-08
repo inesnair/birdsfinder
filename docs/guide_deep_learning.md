@@ -1,4 +1,4 @@
-# 🐦 Guide : entraîner le modèle photo (Deep Learning)
+# Guide : entraîner le modèle photo (Deep Learning)
 
 ## Comprendre ce qu'on fait (à savoir expliquer en soutenance)
 

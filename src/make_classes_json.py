@@ -63,9 +63,9 @@ def main():
 
     print(f"{len(classes)} espèces écrites dans {out}")
     if no_french:
-        print(f"⚠️  {len(no_french)} sans nom français (nom anglais ou latin utilisé) : {', '.join(no_french)}")
+        print(f"Attention : {len(no_french)} sans nom français (nom anglais ou latin utilisé) : {', '.join(no_french)}")
     if missing:
-        print(f"⚠️  {len(missing)} dossiers absents de {args.counts} : {', '.join(missing)}")
+        print(f"Attention : {len(missing)} dossiers absents de {args.counts} : {', '.join(missing)}")
 
 
 if __name__ == "__main__":

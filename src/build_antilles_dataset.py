@@ -259,10 +259,10 @@ def cmd_download(args):
     cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
     countries = parse_countries(args.countries) if args.countries else cfg.get("countries", list(DEFAULT_COUNTRIES))
     if cfg and cfg.get("countries") != countries:
-        print(f"⚠️  Pays différents du comptage ({cfg.get('countries')} -> {countries}) : "
+        print(f"Attention : pays différents du comptage ({cfg.get('countries')} -> {countries}) : "
               f"les totaux de species_counts.csv ne correspondent plus.")
     if cfg.get("nc") and not args.nc:
-        print("⚠️  Le comptage utilisait --nc mais pas ce téléchargement : ajoute --nc pour garder les mêmes photos.")
+        print("Attention : le comptage utilisait --nc mais pas ce téléchargement : ajoute --nc pour garder les mêmes photos.")
     print(f"Pays : {', '.join(countries)} | licences : {', '.join(lic)}")
 
     excluded = {e.strip().lower() for e in args.exclude.split(",") if e.strip()}

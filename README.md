@@ -1,9 +1,9 @@
-# 🐦 BirdsFinder
+# BirdsFinder
 
 Application d'identification d'oiseaux, avec deux modes d'entrée :
 
-1. **📸 Photo** : un CNN fine-tuné (deep learning) renvoie les espèces les plus probables avec un pourcentage de confiance.
-2. **💬 Chat** : l'utilisateur décrit l'oiseau (12 questions), un modèle de ML classique propose des espèces et choisit la question la plus utile pour affiner (gain d'information).
+1. **Photo** : un CNN fine-tuné (deep learning) renvoie les espèces les plus probables avec un pourcentage de confiance.
+2. **Chat** : l'utilisateur décrit l'oiseau (12 questions), un modèle de ML classique propose des espèces et choisit la question la plus utile pour affiner (gain d'information).
 
 Projet réalisé pour la formation Développeur Concepteur IA (RNCP38616, blocs 03 et 05).
 
