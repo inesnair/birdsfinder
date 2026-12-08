@@ -67,7 +67,8 @@ def test_first_turn_asks_the_most_informative_question(client):
     assert body["gains"]["couleur_dessus"] > body["gains"]["taille"]
 
 
-def test_confident_answer_ends_the_chat(client):
+def test_confident_answer_ends_the_chat(client, monkeypatch):
+    monkeypatch.setattr(config, "CHAT_MIN_REPONSES", 0)   # sans minimum de réponses
     body = client.post("/chat", json={"reponses": {"couleur_dessus": "gris"}}).json()
     assert body["predictions"][0]["species_id"] == "B"
     assert body["predictions"][0]["confidence"] == 0.9
@@ -76,7 +77,8 @@ def test_confident_answer_ends_the_chat(client):
     assert body["nb_reponses"] == 1
 
 
-def test_je_ne_sais_pas_is_accepted_and_not_asked_again(client):
+def test_je_ne_sais_pas_is_accepted_and_not_asked_again(client, monkeypatch):
+    monkeypatch.setattr(config, "CHAT_MIN_REPONSES", 0)   # sans minimum de réponses
     body = client.post("/chat", json={"reponses": {"couleur_dessus": "je ne sais pas"}}).json()
     assert body["nb_reponses"] == 0
     assert "couleur_dessus" not in body["gains"]
@@ -110,10 +112,18 @@ def test_missing_chat_model_gives_503(monkeypatch, tmp_path):
     assert "notebook 03" in response.json()["detail"]
 
 
-def test_chat_signale_les_reponses_incoherentes():
+def test_chat_signale_les_reponses_incoherentes(monkeypatch):
+    monkeypatch.setattr(config, "CHAT_MIN_REPONSES", 0)   # pour conclure dès ces 2 réponses
     engine = chat_mode.ChatEngine(fake_artefact())
     engine.frequences["taille"]["B"]["> 40 cm (héron)"] = 0.01   # l'oiseau B n'est presque jamais grand
     result = engine.tour({"couleur_dessus": "gris", "taille": "> 40 cm (héron)"})
     assert result.predictions[0][0]["id"] == "B"
     assert result.incoherences == ["« > 40 cm (héron) »"]
     assert "ne lui correspondent pas" in chat_mode.phrase(result)
+
+
+def test_chat_pose_au_moins_3_questions_meme_quand_il_est_sur(client):
+    # « gris » suffit au faux modèle (B à 90 %), mais il faut 3 vraies réponses avant de conclure
+    body = client.post("/chat", json={"reponses": {"couleur_dessus": "gris"}}).json()
+    assert body["termine"] is False
+    assert body["question_suivante"] is not None

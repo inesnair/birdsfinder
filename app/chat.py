@@ -108,7 +108,14 @@ class ChatEngine:
             gains = {a: round(self._gain(a, utiles, p), 4) for a in self.attributs if a not in posees}
         meilleure = max(gains, key=gains.get) if gains else None
         if meilleure is not None and gains[meilleure] < gain_min:
-            meilleure = None
+            if len(utiles) >= config.CHAT_MIN_REPONSES:
+                meilleure = None  # plus aucune question utile : on conclut
+            else:
+                # Le modèle est déjà sûr mais il manque des réponses : « question de contrôle ».
+                # On pose celle dont la réponse est la plus prévisible pour l'espèce proposée :
+                # si la réponse ne colle pas, c'est le signe d'un oiseau que le modèle ne connaît pas.
+                espece = self.classes[ordre[0]]
+                meilleure = max(gains, key=lambda a: max(self.frequences[a][espece].values()))
 
         # Réponses rares chez la 1re espèce : signe d'un oiseau que le modèle ne connaît pas
         espece = self.classes[ordre[0]]
