@@ -1,0 +1,28 @@
+meta {
+  name: 14 Chat - je ne sais pas
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/chat?region=antilles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "reponses": {
+      "couleur_dessus": "noir",
+      "oeil": "je ne sais pas"
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  « je ne sais pas » est accepté : la question compte comme posée (pas reposée), mais n'apporte pas d'information (nb_reponses = 1).
+}

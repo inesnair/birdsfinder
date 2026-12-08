@@ -1,0 +1,32 @@
+meta {
+  name: 13 Chat - oiseau inconnu (paon)
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/chat?region=antilles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "reponses": {
+      "tache_vive": "cou irisé",
+      "activite": "au sol",
+      "couleur_dessous": "noir"
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.termine: eq true
+}
+
+docs {
+  Un paon décrit au chat : le modèle choisit toujours parmi ses 10 espèces (Tourterelle 99 %).
+  Mais « ventre noir » n'est donné que par moins de 10 % des observateurs de Tourterelle (fiches) :
+  incoherences le signale, et le message dit « sans doute un oiseau que je ne connais pas ».
+}

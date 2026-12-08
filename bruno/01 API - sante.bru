@@ -1,0 +1,20 @@
+meta {
+  name: 01 API - sante
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq "ok"
+}
+
+docs {
+  Vérifie que l'API répond et que les modèles des deux zones sont présents sur le serveur (regions: true).
+}

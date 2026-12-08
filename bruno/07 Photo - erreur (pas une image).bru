@@ -1,0 +1,23 @@
+meta {
+  name: 07 Photo - erreur (pas une image)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/predict/image?region=antilles
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(photos/pas_une_image.txt)
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Contrôle des entrées : un fichier qui n'est pas une image est refusé (400) avec un message clair. Image de plus de 10 Mo : 413.
+}

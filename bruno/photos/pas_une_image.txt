@@ -1,0 +1,1 @@
+Ce fichier n'est pas une image : l'API doit le refuser (erreur 400).

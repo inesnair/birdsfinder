@@ -1,0 +1,26 @@
+meta {
+  name: 05 Photo - pas d'oiseau
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/predict/image?region=antilles
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(photos/3_pas_oiseau.jpg)
+}
+
+assert {
+  res.status: eq 200
+  res.body.is_bird: eq false
+}
+
+docs {
+  Pré-filtre : MobileNetV3 ImageNet, utilisé tel quel (somme des 59 classes d'oiseaux).
+  bird_score sous 0,2 : aucune espèce n'est proposée (avant, un ciel donnait « Pie à 20 % »).
+  Seuil mesuré : photos sans oiseau ≤ 0,025, vrais oiseaux ≥ 0,46.
+}

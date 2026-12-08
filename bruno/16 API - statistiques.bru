@@ -1,0 +1,19 @@
+meta {
+  name: 16 API - statistiques
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/stats
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Suivi du service : nombre de photos, photos sans oiseau, prédictions incertaines (bascule vers le chat), temps moyen de réponse, appels au chat.
+}

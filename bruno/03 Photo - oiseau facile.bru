@@ -1,0 +1,27 @@
+meta {
+  name: 03 Photo - oiseau facile
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/predict/image?region=antilles
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(photos/1_facile.jpg)
+}
+
+assert {
+  res.status: eq 200
+  res.body.is_bird: eq true
+  res.body.uncertain: eq false
+}
+
+docs {
+  Parcours normal : pré-filtre (is_bird, bird_score) puis ConvNeXt, top 3 avec confiance.
+  Plus de 80 % de confiance : uncertain = false, l'appli affiche la fiche de l'espèce.
+  disclaimer : mention « réponse générée par une IA » (transparence, AI Act art. 50).
+}

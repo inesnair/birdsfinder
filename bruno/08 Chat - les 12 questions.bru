@@ -1,0 +1,19 @@
+meta {
+  name: 08 Chat - les 12 questions
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/chat/questions?region=antilles
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Le vocabulaire du mode chat : 12 questions à choix (taille, couleurs, bec, activité, milieu...), toujours avec « je ne sais pas ».
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 02 API - zones
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/regions
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Les 2 zones (Antilles, Europe) : un modèle ConvNeXt-Tiny à 10 espèces chacune.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 15 Chat - erreur (reponse impossible)
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/chat?region=antilles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "reponses": {
+      "couleur_dessus": "violet"
+    }
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Contrôle des entrées : une réponse hors liste est refusée (400) et l'API rappelle les choix possibles.
+}

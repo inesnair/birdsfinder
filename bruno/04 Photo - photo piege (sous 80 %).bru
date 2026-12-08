@@ -1,0 +1,26 @@
+meta {
+  name: 04 Photo - photo piege (sous 80 %)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/predict/image?region=antilles
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(photos/2_piege.jpg)
+}
+
+assert {
+  res.status: eq 200
+  res.body.is_bird: eq true
+  res.body.uncertain: eq true
+}
+
+docs {
+  Le top 1 est sous le seuil de bascule (80 %) : uncertain = true et suggestion « décris l'oiseau en mode chat ».
+  L'appli bascule vers le chat au lieu d'afficher une espèce douteuse.
+}

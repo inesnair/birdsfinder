@@ -1,0 +1,27 @@
+meta {
+  name: 09 Chat - tour 1 (rien dit)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/chat?region=antilles
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "reponses": {}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.termine: eq false
+}
+
+docs {
+  L'API ne garde rien entre deux tours : le client renvoie toutes ses réponses à chaque appel.
+  question_suivante = celle qui réduit le plus l'incertitude (gain d'information, voir gains en bits).
+}
