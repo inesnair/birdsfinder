@@ -39,7 +39,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 BATCH = 32           # nombre de photos traitées d'un coup
 LR = 0.001           # learning rate (taille des corrections) de la phase 1 ; divisé par 10 en phase 2
 EPOQUES_GELEES = 3   # phase 1 : pendant 3 époques, seule la nouvelle dernière couche apprend
-PATIENCE = 4         # early stopping : on arrête après 4 époques sans progrès en validation
+PATIENCE = 5         # early stopping : on arrête après 4 époques sans progrès en validation
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data", default="data/raw", help="dossier des photos, 1 sous-dossier par espèce")
@@ -48,6 +48,7 @@ parser.add_argument("--epochs", type=int, default=12, help="nombre maximum d'ép
 parser.add_argument("--seed", type=int, default=42, help="graine du hasard (résultats reproductibles)")
 parser.add_argument("--out", default="runs", help="dossier où enregistrer les résultats")
 parser.add_argument("--mlflow", action="store_true", help="enregistrer l'expérience dans MLflow")
+parser.add_argument("--label_smoothing", type=float, default=0.0, help="lissage des étiquettes : 0 = désactivé, 0.1 = la bonne espèce vaut 90 %")
 args = parser.parse_args()
 
 # Graine : même graine = même découpage et mêmes tirages au hasard = mêmes résultats
@@ -72,14 +73,14 @@ etiquettes = photos.targets
 print(f"{len(etiquettes)} photos, {len(especes)} espèces")
 
 # Découpage 70 % train / 15 % validation / 15 % test.
-# « stratify » = chaque espèce garde la même proportion dans les 3 jeux.
-# ⚠️ export_onnx.py et le notebook 03 refont exactement ce découpage : ne pas le modifier.
+# stratify = chaque espèce garde la même proportion dans les 3 jeux.
+# export_onnx.py et le notebook 03 refont exactement ce découpage : ne pas le modifier.
 numeros = list(range(len(etiquettes)))
 train_ids, reste_ids = train_test_split(numeros, test_size=0.30, stratify=etiquettes, random_state=args.seed)
 reste_etiquettes = [etiquettes[i] for i in reste_ids]
 val_ids, test_ids = train_test_split(reste_ids, test_size=0.50, stratify=reste_etiquettes, random_state=args.seed)
 
-# Transformations pour le TRAIN : « augmentation de données ».
+# Transformations pour le TRAIN : augmentation de données
 # À chaque époque, la même photo est un peu différente (recadrée, retournée, plus ou moins lumineuse) :
 # le modèle apprend moins « par cœur ». Puis : photo -> tableau de 3 x 224 x 224 nombres, normalisés.
 transfo_train = transforms.Compose([
@@ -114,8 +115,7 @@ model = model.to(device)
 
 # La loss = la mesure d'erreur que l'entraînement fait baisser.
 # CrossEntropy : la loss standard pour classer en plusieurs catégories.
-loss_fn = nn.CrossEntropyLoss()
-
+loss_fn = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
 
 def une_epoque(loader, optimizer=None):
     """Passe une fois sur toutes les photos du loader et renvoie (loss, accuracy, top-3).
@@ -149,6 +149,7 @@ if args.mlflow:
     mlflow.start_run(run_name=args.model)
     mlflow.log_params({"model": args.model, "epochs": args.epochs, "seed": args.seed, "batch": BATCH,
                        "lr": LR, "epoques_gelees": EPOQUES_GELEES, "patience": PATIENCE,
+                       "label_smoothing": args.label_smoothing,
                        "n_classes": len(especes), "n_train": len(train_set)})
 
 
@@ -156,7 +157,7 @@ if args.mlflow:
 # 3 et 4. L'ENTRAÎNEMENT, en 2 phases
 # ---------------------------------------------------------------------------
 # Phase 1 : on GÈLE le réseau (ses poids ne bougent plus) et seule la tête apprend.
-# Pourquoi : la tête part au hasard ; ses grosses erreurs du début abîmeraient le reste du réseau.
+# Pourquoi : la tête part au hasard. ses grosses erreurs du début abimeraient le reste du réseau.
 for poids in model.parameters():
     poids.requires_grad = False
 for poids in tete.parameters():
@@ -170,7 +171,7 @@ for epoque in range(args.epochs):
     # Phase 2 (à partir de la 4e époque) : on DÉGÈLE tout le réseau, avec un learning rate 10 fois
     # plus petit, pour ajuster finement ce qu'il a appris sur ImageNet à nos oiseaux : le fine-tuning.
     if epoque == EPOQUES_GELEES:
-        print(">>> Phase 2 : on dégèle tout le réseau (fine-tuning)")
+        print("Phase 2 : on dégèle tout le réseau (fine-tuning)")
         for poids in model.parameters():
             poids.requires_grad = True
         optimizer = torch.optim.AdamW(model.parameters(), lr=LR / 10)
