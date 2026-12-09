@@ -5,6 +5,10 @@
 #   git clone https://github.com/inesnair/birdsfinder && cd birdsfinder && bash deploy/cloudrun.sh
 #
 # Relancer la même commande (après un git pull) publie une nouvelle version.
+#
+# Mot de passe de la page /docs : à régler UNE fois dans Cloud Shell, jamais dans ce fichier ni sur GitHub :
+#   gcloud run services update birdsfinder-api --region europe-west9 --update-env-vars DOCS_PASSWORD=ton_mot_de_passe
+# (--update-env-vars ci-dessous ne touche qu'aux variables listées : le mot de passe n'est pas effacé.)
 set -euo pipefail
 
 REGION=europe-west9          # Paris : données en France, région « faible CO2 », quota gratuit
@@ -40,7 +44,7 @@ gcloud run deploy "$SERVICE" \
   --concurrency 4 --min-instances 0 --max-instances 2 \
   --timeout 120 \
   --allow-unauthenticated \
-  --set-env-vars "CORS_ORIGINS=$FRONT,FRONT_URL=$FRONT/birdsfinder/,MODEL_VERSION=convnext-tiny-antilles-v2" \
+  --update-env-vars "CORS_ORIGINS=$FRONT,FRONT_URL=$FRONT/birdsfinder/,MODEL_VERSION=convnext-tiny-antilles-v2" \
   --quiet
 
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')

@@ -27,6 +27,11 @@ FRONT_URL = os.getenv("FRONT_URL", "")
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 MODEL_VERSION = os.getenv("MODEL_VERSION", "api-locale")
 
+# Page /docs (Swagger) protégée par un identifiant et un mot de passe.
+# Mot de passe vide (en local) = /docs ouvert. En ligne, il est réglé dans Cloud Run, jamais dans le code.
+DOCS_USER = os.getenv("DOCS_USER", "ines")
+DOCS_PASSWORD = os.getenv("DOCS_PASSWORD", "")
+
 TOP_K = int(os.getenv("TOP_K", "3"))                                   # nb d'espèces renvoyées
 # Seuil de bascule : si la 1re espèce (top 1) a moins de 80 % de confiance, on passe en mode chat.
 # 50 % laissait passer des espèces inconnues (frégate prise pour un héron à 63 %).

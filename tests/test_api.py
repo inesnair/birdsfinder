@@ -186,3 +186,21 @@ def test_response_contains_ai_disclaimer(client):
     use_fake(0.9)
     body = client.post("/predict/image", files={"file": ("oiseau.png", png_bytes(), "image/png")}).json()
     assert "intelligence artificielle" in body["disclaimer"]
+
+
+def test_docs_ouvert_sans_mot_de_passe(client, monkeypatch):
+    monkeypatch.setattr(config, "DOCS_PASSWORD", "")
+    assert client.get("/docs").status_code == 200
+    assert client.get("/openapi.json").status_code == 200
+
+
+def test_docs_protege_par_mot_de_passe(client, monkeypatch):
+    monkeypatch.setattr(config, "DOCS_USER", "ines")
+    monkeypatch.setattr(config, "DOCS_PASSWORD", "secret-de-test")
+    assert client.get("/docs").status_code == 401
+    assert client.get("/openapi.json").status_code == 401
+    assert client.get("/docs", auth=("ines", "mauvais")).status_code == 401
+    assert client.get("/docs", auth=("ines", "secret-de-test")).status_code == 200
+    assert client.get("/openapi.json", auth=("ines", "secret-de-test")).status_code == 200
+    # Les routes utilisées par le site restent ouvertes
+    assert client.get("/health").status_code == 200

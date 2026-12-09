@@ -2,13 +2,16 @@
 import io
 import json
 import logging
+import secrets
 import time
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
@@ -23,7 +26,37 @@ app = FastAPI(
     title="BirdsFinder",
     version="0.1.0",
     description="Identifie un oiseau à partir d'une photo (deep learning) ou d'une description (chat).",
+    docs_url=None,       # /docs et /openapi.json sont redéfinis plus bas, avec un mot de passe
+    redoc_url=None,
+    openapi_url=None,
 )
+
+# ---------- Page /docs protégée par un mot de passe ----------
+acces_docs = HTTPBasic(auto_error=False)
+
+
+def verifier_acces_docs(identifiants: HTTPBasicCredentials | None = Depends(acces_docs)):
+    """En ligne, /docs demande l'identifiant et le mot de passe. En local (pas de mot de passe réglé), c'est ouvert."""
+    if not config.DOCS_PASSWORD:
+        return
+    bon_acces = (
+        identifiants is not None
+        and secrets.compare_digest(identifiants.username.encode(), config.DOCS_USER.encode())
+        and secrets.compare_digest(identifiants.password.encode(), config.DOCS_PASSWORD.encode())
+    )
+    if not bon_acces:
+        raise HTTPException(status_code=401, detail="Accès réservé", headers={"WWW-Authenticate": "Basic"})
+
+
+@app.get("/docs", include_in_schema=False, dependencies=[Depends(verifier_acces_docs)])
+def docs():
+    return get_swagger_ui_html(openapi_url="/openapi.json", title="BirdsFinder - API")
+
+
+@app.get("/openapi.json", include_in_schema=False, dependencies=[Depends(verifier_acces_docs)])
+def openapi_schema():
+    return app.openapi()
+
 
 STATIC_DIR = Path(__file__).parent / "static"
 
