@@ -23,6 +23,7 @@ echo "Projet : $PROJECT  |  Région : $REGION"
 
 # 1. Les modèles (.pt, .joblib) sont dans Git LFS : il faut les vrais fichiers, pas les pointeurs
 if ! git lfs version >/dev/null 2>&1; then
+  sudo apt-get update -qq   # liste des paquets à jour (sinon erreur 404 au téléchargement)
   sudo apt-get install -y -qq git-lfs
 fi
 git lfs install --local >/dev/null
