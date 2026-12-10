@@ -1,9 +1,3 @@
-"""
-Ce qui est partagé entre l'entraînement (train_cnn.py) et l'API (app/inference.py).
-
-Le modèle doit recevoir les photos exactement de la même façon à l'entraînement
-et dans l'API : même taille, même normalisation. Je garde donc ces réglages ici, à un seul endroit.
-"""
 import torch.nn as nn
 from torchvision import models, transforms
 
@@ -13,7 +7,7 @@ IMG_SIZE = 224
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
-# Les 3 architectures que j'ai comparées
+# Les 3 architectures comparées
 MODEL_NAMES = ["resnet18", "efficientnet_b0", "convnext_tiny"]
 
 
