@@ -2400,248 +2400,248 @@ id,espece_id,nom_fr,variante,taille,couleur_dessus,couleur_dessous,tache_vive,fo
 2399,Bubulcus_ibis,Héron garde-bœufs,tous,,vert,,,fin droit,court,jaune,,courte,,,prairie/champ
 2400,Bubulcus_ibis,Héron garde-bœufs,tous,> 40 cm (héron),blanc,blanc,houpette orange,,,,clair,courte,tache rousse,près du bétail,
 2401,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,jaune,,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2402,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2402,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2403,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,court,,sombre,courte,,,bord de l'eau
-2404,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,,courte,,perché (fil ou branche),
+2404,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,,courte,,perché (fil ou branche),
 2405,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,,fin droit,court,,,courte,aucune,dans la végétation,
 2406,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,blanc,,fin courbé,,,sombre,,sourcil marqué,,
-2407,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,,,sombre,,sourcil marqué,perché (fil ou branche),jardin/ville
-2408,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2409,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,sombre,normale,sourcil marqué,perché (fil ou branche),
+2407,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,,,sombre,,sourcil marqué,perché (fil ou branche),jardin/ville
+2408,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2409,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,sombre,normale,sourcil marqué,perché (fil ou branche),
 2410,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,,noir,sombre,,sourcil marqué,perché (fil ou branche),
-2411,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,,court,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
-2412,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,aucune,,,noir,,normale,sourcil marqué,perché (fil ou branche),
-2413,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,fin droit,court,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2414,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,,noir,sombre,courte,sourcil marqué,,bord de l'eau
-2415,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,aucune,,moyen,,sombre,courte,aucune,,
+2411,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,,court,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
+2412,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,ventre jaune,,,noir,,normale,sourcil marqué,perché (fil ou branche),
+2413,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,fin droit,court,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2414,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,,noir,sombre,courte,sourcil marqué,,bord de l'eau
+2415,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,ventre jaune,,moyen,,sombre,courte,aucune,,
 2416,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin droit,,,,courte,sourcil marqué,,
-2417,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2418,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,courte,,,
+2417,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2418,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,courte,,,
 2419,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin courbé,court,,clair,,,perché (fil ou branche),bord de l'eau
-2420,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
-2421,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,,courte,sourcil marqué,perché (fil ou branche),
-2422,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,,,,,,perché (fil ou branche),bord de l'eau
-2423,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,court,noir,sombre,courte,,,bord de l'eau
-2424,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,noir,,,sourcil marqué,perché (fil ou branche),
+2420,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
+2421,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,,courte,sourcil marqué,perché (fil ou branche),
+2422,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,,,,,,perché (fil ou branche),bord de l'eau
+2423,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,court,noir,sombre,courte,,,bord de l'eau
+2424,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,noir,,,sourcil marqué,perché (fil ou branche),
 2425,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,court,noir,,courte,,perché (fil ou branche),bord de l'eau
-2426,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,,noir,sombre,,,perché (fil ou branche),bord de l'eau
-2427,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,court,noir,sombre,,sourcil marqué,,
+2426,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,,noir,sombre,,,perché (fil ou branche),bord de l'eau
+2427,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,court,noir,sombre,,sourcil marqué,,
 2428,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,,fin droit,court,noir,sombre,normale,sourcil marqué,perché (fil ou branche),prairie/champ
-2429,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,courte,,,bord de l'eau
-2430,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,court,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
-2431,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,,orange/rouge,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2432,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,,,,perché (fil ou branche),bord de l'eau
+2429,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,courte,,,bord de l'eau
+2430,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,court,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
+2431,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,,orange/rouge,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2432,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,,,,perché (fil ou branche),bord de l'eau
 2433,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,,,,noir,sombre,,,perché (fil ou branche),
-2434,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,clair,,sourcil marqué,,bord de l'eau
-2435,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,,noir,,courte,,,bord de l'eau
-2436,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,aucune,fin droit,long,,,,aucune,perché (fil ou branche),bord de l'eau
+2434,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,clair,,sourcil marqué,,bord de l'eau
+2435,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,,noir,,courte,,,bord de l'eau
+2436,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,ventre jaune,fin droit,long,,,,aucune,perché (fil ou branche),bord de l'eau
 2437,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,,,sombre,courte,sourcil marqué,perché (fil ou branche),forêt
-2438,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,moyen,,,courte,sourcil marqué,perché (fil ou branche),
+2438,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,moyen,,,courte,sourcil marqué,perché (fil ou branche),
 2439,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,,sombre,,sourcil marqué,perché (fil ou branche),
 2440,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,noir,,courte,,perché (fil ou branche),bord de l'eau
-2441,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,moyen,noir,sombre,,,perché (fil ou branche),bord de l'eau
-2442,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
-2443,Coereba_flaveola,Sucrier à ventre jaune,tous,,,,aucune,,,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2441,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,moyen,noir,sombre,,,perché (fil ou branche),bord de l'eau
+2442,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
+2443,Coereba_flaveola,Sucrier à ventre jaune,tous,,,,ventre jaune,,,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2444,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),blanc,jaune,,fin droit,,noir,,,,perché (fil ou branche),bord de l'eau
-2445,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,,aucune,,court,noir,sombre,,,,
+2445,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,,ventre jaune,,court,noir,sombre,,,,
 2446,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,,fin droit,,noir,,,,perché (fil ou branche),prairie/champ
-2447,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,blanc,aucune,fin droit,court,gris,clair,,,perché (fil ou branche),bord de l'eau
+2447,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,blanc,ventre jaune,fin droit,court,gris,clair,,,perché (fil ou branche),bord de l'eau
 2448,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,,,fin droit,,,sombre,courte,,,
-2449,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,moyen,noir,clair,,,perché (fil ou branche),bord de l'eau
+2449,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,moyen,noir,clair,,,perché (fil ou branche),bord de l'eau
 2450,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,gros conique,,noir,sombre,,aucune,devant des fleurs,bord de l'eau
-2451,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,fin droit,court,,,normale,,,
+2451,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,fin droit,court,,,normale,,,
 2452,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,,,court,,,,sourcil marqué,perché (fil ou branche),
 2453,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,,,,,perché (fil ou branche),prairie/champ
-2454,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,court,noir,,courte,,,
-2455,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,noir,,courte,sourcil marqué,,bord de l'eau
+2454,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,court,noir,,courte,,,
+2455,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,noir,,courte,sourcil marqué,,bord de l'eau
 2456,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,long,noir,sombre,courte,,perché (fil ou branche),
-2457,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,court,noir,sombre,,sourcil marqué,perché (fil ou branche),
+2457,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,court,noir,sombre,,sourcil marqué,perché (fil ou branche),
 2458,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,,courte,sourcil marqué,perché (fil ou branche),
 2459,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,,,court,,,courte,,perché (fil ou branche),bord de l'eau
 2460,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,blanc,,,moyen,,clair,,,perché (fil ou branche),
 2461,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,,,courte,,perché (fil ou branche),
 2462,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,,,sombre,,sourcil marqué,perché (fil ou branche),
-2463,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,jaune,aucune,,,,,courte,,dans la végétation,bord de l'eau
-2464,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2465,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,,noir,,,,dans la végétation,
+2463,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,jaune,ventre jaune,,,,,courte,,dans la végétation,bord de l'eau
+2464,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2465,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,,noir,,,,dans la végétation,
 2466,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,noir,,normale,sourcil marqué,dans la végétation,bord de l'eau
-2467,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,,,noir,clair,,,perché (fil ou branche),bord de l'eau
-2468,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2469,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,,,,perché (fil ou branche),bord de l'eau
-2470,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,,court,,sombre,,,,
-2471,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,,clair,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2467,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,,,noir,clair,,,perché (fil ou branche),bord de l'eau
+2468,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2469,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,,,,perché (fil ou branche),bord de l'eau
+2470,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,,court,,sombre,,,,
+2471,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,,clair,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2472,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,,fin droit,,noir,,courte,,perché (fil ou branche),bord de l'eau
 2473,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,noir,clair,,,,bord de l'eau
-2474,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,,courte,,perché (fil ou branche),bord de l'eau
+2474,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,,courte,,perché (fil ou branche),bord de l'eau
 2475,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,,fin droit,court,noir,sombre,courte,aucune,,
-2476,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,court,,sombre,,aucune,perché (fil ou branche),
+2476,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,court,,sombre,,aucune,perché (fil ou branche),
 2477,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,,fin droit,,noir,,courte,aucune,perché (fil ou branche),bord de l'eau
 2478,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,court,noir,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2479,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,court,noir,,,,perché (fil ou branche),bord de l'eau
-2480,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,gris,aucune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2481,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2482,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,long pointu,court,,sombre,,,perché (fil ou branche),
-2483,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),prairie/champ
-2484,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,,gris,sombre,,,perché (fil ou branche),bord de l'eau
-2485,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
+2479,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,court,noir,,,,perché (fil ou branche),bord de l'eau
+2480,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,gris,ventre jaune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2481,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2482,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,long pointu,court,,sombre,,,perché (fil ou branche),
+2483,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),prairie/champ
+2484,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,,gris,sombre,,,perché (fil ou branche),bord de l'eau
+2485,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
 2486,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin droit,court,noir,,,sourcil marqué,perché (fil ou branche),
-2487,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,aucune,,court,,,normale,sourcil marqué,perché (fil ou branche),
-2488,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2489,Coereba_flaveola,Sucrier à ventre jaune,tous,,brun,jaune,aucune,,court,,,courte,,perché (fil ou branche),bord de l'eau
-2490,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,aucune,,court,,sombre,courte,sourcil marqué,,bord de l'eau
-2491,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,,,noir,,courte,,perché (fil ou branche),prairie/champ
-2492,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,fin droit,,,sombre,courte,tache rousse,perché (fil ou branche),
-2493,Coereba_flaveola,Sucrier à ventre jaune,tous,,brun,jaune,aucune,,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2494,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,,court,noir,sombre,courte,,perché (fil ou branche),
+2487,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,ventre jaune,,court,,,normale,sourcil marqué,perché (fil ou branche),
+2488,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2489,Coereba_flaveola,Sucrier à ventre jaune,tous,,brun,jaune,ventre jaune,,court,,,courte,,perché (fil ou branche),bord de l'eau
+2490,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,ventre jaune,,court,,sombre,courte,sourcil marqué,,bord de l'eau
+2491,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,,,noir,,courte,,perché (fil ou branche),prairie/champ
+2492,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,fin droit,,,sombre,courte,tache rousse,perché (fil ou branche),
+2493,Coereba_flaveola,Sucrier à ventre jaune,tous,,brun,jaune,ventre jaune,,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2494,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,,court,noir,sombre,courte,,perché (fil ou branche),
 2495,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,,,,sourcil marqué,perché (fil ou branche),prairie/champ
-2496,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin courbé,,noir,,,sourcil marqué,perché (fil ou branche),prairie/champ
+2496,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin courbé,,noir,,,sourcil marqué,perché (fil ou branche),prairie/champ
 2497,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,,noir,clair,,sourcil marqué,,prairie/champ
-2498,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,court,,,,,perché (fil ou branche),bord de l'eau
-2499,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,,,normale,sourcil marqué,,bord de l'eau
-2500,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,long,,sombre,courte,,,bord de l'eau
-2501,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,,court,,sombre,courte,,perché (fil ou branche),bord de l'eau
+2498,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,court,,,,,perché (fil ou branche),bord de l'eau
+2499,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,,,normale,sourcil marqué,,bord de l'eau
+2500,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,long,,sombre,courte,,,bord de l'eau
+2501,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,,court,,sombre,courte,,perché (fil ou branche),bord de l'eau
 2502,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,,,,courte,,,
-2503,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,aucune,fin droit,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2503,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,ventre jaune,fin droit,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2504,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,,fin droit,court,gris,,courte,sourcil marqué,,
-2505,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,,sombre,courte,sourcil marqué,dans la végétation,bord de l'eau
-2506,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,sombre,normale,sourcil marqué,perché (fil ou branche),bord de l'eau
-2507,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,fin droit,,,,courte,,perché (fil ou branche),prairie/champ
+2505,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,,sombre,courte,sourcil marqué,dans la végétation,bord de l'eau
+2506,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,sombre,normale,sourcil marqué,perché (fil ou branche),bord de l'eau
+2507,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,fin droit,,,,courte,,perché (fil ou branche),prairie/champ
 2508,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,,,,,,perché (fil ou branche),bord de l'eau
-2509,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
-2510,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,court,noir,,,,,bord de l'eau
+2509,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
+2510,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,court,noir,,,,,bord de l'eau
 2511,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,court,,sombre,courte,,perché (fil ou branche),
-2512,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2513,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,,,,,perché (fil ou branche),
-2514,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,moyen,,,courte,,perché (fil ou branche),bord de l'eau
-2515,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,,aucune,fin droit,,,,courte,,,bord de l'eau
-2516,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,,,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2517,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,aucune,,,noir,clair,courte,,perché (fil ou branche),
+2512,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,clair,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2513,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,,,,,perché (fil ou branche),
+2514,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,moyen,,,courte,,perché (fil ou branche),bord de l'eau
+2515,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,,ventre jaune,fin droit,,,,courte,,,bord de l'eau
+2516,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,,,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2517,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,ventre jaune,,,noir,clair,courte,,perché (fil ou branche),
 2518,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,noir,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2519,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,,,sourcil marqué,,bord de l'eau
-2520,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,,,,courte,,devant des fleurs,
-2521,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,gorge pourpre,fin droit,,,sombre,courte,sourcil marqué,,bord de l'eau
+2520,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,,,,courte,,devant des fleurs,
+2521,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,gorge rouge/rousse,fin droit,,,sombre,courte,sourcil marqué,,bord de l'eau
 2522,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,,noir,,,,,bord de l'eau
-2523,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,moyen,noir,sombre,,,perché (fil ou branche),bord de l'eau
+2523,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,moyen,noir,sombre,,,perché (fil ou branche),bord de l'eau
 2524,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),blanc,blanc,,fin droit,court,noir,,,sourcil marqué,perché (fil ou branche),prairie/champ
-2525,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,court,noir,,,,,jardin/ville
-2526,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,blanc,aucune,fin courbé,,noir,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2525,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,court,noir,,,,,jardin/ville
+2526,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,blanc,ventre jaune,fin courbé,,noir,,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2527,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
-2528,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,long,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2528,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,long,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2529,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,long pointu,court,,,,sourcil marqué,,
 2530,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,,,,,,courte,,perché (fil ou branche),
-2531,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,jaune,aucune,,court,,,,,perché (fil ou branche),
+2531,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,jaune,ventre jaune,,court,,,,,perché (fil ou branche),
 2532,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,,,,,sombre,normale,,perché (fil ou branche),
-2533,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin courbé,court,,sombre,courte,sourcil marqué,,bord de l'eau
+2533,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin courbé,court,,sombre,courte,sourcil marqué,,bord de l'eau
 2534,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,noir,,courte,,,bord de l'eau
-2535,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,sombre,courte,sourcil marqué,,bord de l'eau
-2536,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,sombre,normale,,,bord de l'eau
-2537,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
+2535,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,sombre,courte,sourcil marqué,,bord de l'eau
+2536,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,sombre,normale,,,bord de l'eau
+2537,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
 2538,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,,fin droit,,noir,,courte,sourcil marqué,perché (fil ou branche),
-2539,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,,courte,sourcil marqué,,
-2540,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,aucune,,moyen,noir,,courte,,,bord de l'eau
-2541,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,long pointu,court,noir,sombre,courte,sourcil marqué,dans la végétation,bord de l'eau
-2542,Coereba_flaveola,Sucrier à ventre jaune,tous,"20–40 cm (merle, pigeon)",gris,,aucune,fin droit,court,,,,,,prairie/champ
-2543,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,fin droit,court,,sombre,longue,,,bord de l'eau
+2539,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,,courte,sourcil marqué,,
+2540,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,ventre jaune,,moyen,noir,,courte,,,bord de l'eau
+2541,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,long pointu,court,noir,sombre,courte,sourcil marqué,dans la végétation,bord de l'eau
+2542,Coereba_flaveola,Sucrier à ventre jaune,tous,"20–40 cm (merle, pigeon)",gris,,ventre jaune,fin droit,court,,,,,,prairie/champ
+2543,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,fin droit,court,,sombre,longue,,,bord de l'eau
 2544,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,sombre,,,perché (fil ou branche),
-2545,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,sombre,,,perché (fil ou branche),
-2546,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,blanc,aucune,,court,,sombre,courte,sourcil marqué,,
-2547,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,fin droit,court,gris,,normale,sourcil marqué,perché (fil ou branche),
+2545,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,sombre,,,perché (fil ou branche),
+2546,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,blanc,ventre jaune,,court,,sombre,courte,sourcil marqué,,
+2547,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,fin droit,court,gris,,normale,sourcil marqué,perché (fil ou branche),
 2548,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,,,fin droit,court,noir,,courte,,perché (fil ou branche),
 2549,Coereba_flaveola,Sucrier à ventre jaune,tous,,noir,jaune,,fin droit,court,gris,,courte,,perché (fil ou branche),bord de l'eau
 2550,Coereba_flaveola,Sucrier à ventre jaune,tous,,,,,fin droit,court,,,,sourcil marqué,perché (fil ou branche),
 2551,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,,fin droit,,noir,,,,au sol,bord de l'eau
 2552,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,,fin droit,,,sombre,courte,,,bord de l'eau
-2553,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,sombre,courte,,perché (fil ou branche),
+2553,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,sombre,courte,,perché (fil ou branche),
 2554,Coereba_flaveola,Sucrier à ventre jaune,tous,,brun,jaune,,fin droit,,,,courte,,perché (fil ou branche),bord de l'eau
 2555,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,,fin droit,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2556,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,noir,,,,perché (fil ou branche),
-2557,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,,noir,clair,courte,sourcil marqué,,bord de l'eau
+2556,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,noir,,,,perché (fil ou branche),
+2557,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,,noir,clair,courte,sourcil marqué,,bord de l'eau
 2558,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
-2559,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,court,noir,sombre,,,,bord de l'eau
-2560,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,,,courte,sourcil marqué,devant des fleurs,prairie/champ
+2559,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,court,noir,sombre,,,,bord de l'eau
+2560,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,,,courte,sourcil marqué,devant des fleurs,prairie/champ
 2561,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin courbé,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2562,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,,,court,,,,,perché (fil ou branche),bord de l'eau
-2563,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,noir,sombre,courte,,,
-2564,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,fin droit,court,noir,,,sourcil marqué,,bord de l'eau
+2563,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,noir,sombre,courte,,,
+2564,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,fin droit,court,noir,,,sourcil marqué,,bord de l'eau
 2565,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2566,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
-2567,Coereba_flaveola,Sucrier à ventre jaune,tous,,,,aucune,,moyen,noir,sombre,courte,,perché (fil ou branche),
-2568,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,,aucune,fin droit,,noir,sombre,,sourcil marqué,,bord de l'eau
-2569,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,aucune,fin droit,court,noir,,,sourcil marqué,perché (fil ou branche),
-2570,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,,noir,,,sourcil marqué,,bord de l'eau
+2566,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,,,perché (fil ou branche),bord de l'eau
+2567,Coereba_flaveola,Sucrier à ventre jaune,tous,,,,ventre jaune,,moyen,noir,sombre,courte,,perché (fil ou branche),
+2568,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,,ventre jaune,fin droit,,noir,sombre,,sourcil marqué,,bord de l'eau
+2569,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,ventre jaune,fin droit,court,noir,,,sourcil marqué,perché (fil ou branche),
+2570,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,,noir,,,sourcil marqué,,bord de l'eau
 2571,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,noir,sombre,courte,sourcil marqué,,bord de l'eau
 2572,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,,,fin droit,court,noir,,courte,sourcil marqué,dans la végétation,bord de l'eau
-2573,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,sombre,,sourcil marqué,perché (fil ou branche),
-2574,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,fin droit,court,noir,,courte,,perché (fil ou branche),bord de l'eau
-2575,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,aucune,fin courbé,,gris,,courte,aucune,,bord de l'eau
+2573,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,sombre,,sourcil marqué,perché (fil ou branche),
+2574,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,fin droit,court,noir,,courte,,perché (fil ou branche),bord de l'eau
+2575,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,blanc,ventre jaune,fin courbé,,gris,,courte,aucune,,bord de l'eau
 2576,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin droit,court,,,,,,bord de l'eau
-2577,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,aucune,,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2577,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,ventre jaune,,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2578,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,,,court,,,courte,aucune,perché (fil ou branche),
-2579,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,gris,,,tache sur le cou,,
+2579,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,gris,,,tache sur le cou,,
 2580,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),blanc,jaune,,fin droit,,,,courte,,,bord de l'eau
 2581,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2582,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2583,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,brun,aucune,,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2584,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,aucune,fin droit,court,,sombre,,,dans la végétation,bord de l'eau
-2585,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,aucune,fin droit,court,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2586,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,jaune,aucune,,,noir,,,,,
+2582,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2583,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,brun,ventre jaune,,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2584,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,ventre jaune,fin droit,court,,sombre,,,dans la végétation,bord de l'eau
+2585,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,ventre jaune,fin droit,court,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2586,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,jaune,ventre jaune,,,noir,,,,,
 2587,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin courbé,,noir,,courte,sourcil marqué,perché (fil ou branche),
 2588,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,,fin droit,court,noir,,courte,sourcil marqué,,bord de l'eau
-2589,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,aucune,fin droit,moyen,noir,,,,perché (fil ou branche),bord de l'eau
+2589,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,,ventre jaune,fin droit,moyen,noir,,,,perché (fil ou branche),bord de l'eau
 2590,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2591,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2591,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2592,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,,,,sourcil marqué,,
 2593,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,sombre,courte,sourcil marqué,dans la végétation,
 2594,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2595,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,,,,normale,,au sol,bord de l'eau
 2596,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,noir,,,masque sombre,perché (fil ou branche),bord de l'eau
 2597,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,,sombre,courte,sourcil marqué,perché (fil ou branche),
-2598,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,,courte,sourcil marqué,,bord de l'eau
-2599,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2598,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,,courte,sourcil marqué,,bord de l'eau
+2599,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2600,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2601,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,noir,,courte,,perché (fil ou branche),bord de l'eau
-2602,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,,courte,,perché (fil ou branche),bord de l'eau
-2603,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,fin droit,,,sombre,courte,,perché (fil ou branche),bord de l'eau
-2604,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2605,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,court,noir,,,sourcil marqué,,
-2606,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,sombre,,sourcil marqué,,prairie/champ
+2601,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,noir,,courte,,perché (fil ou branche),bord de l'eau
+2602,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,,courte,,perché (fil ou branche),bord de l'eau
+2603,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,fin droit,,,sombre,courte,,perché (fil ou branche),bord de l'eau
+2604,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2605,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,court,noir,,,sourcil marqué,,
+2606,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,sombre,,sourcil marqué,,prairie/champ
 2607,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,,noir,,normale,,,
 2608,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,,,courte,sourcil marqué,,
-2609,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2609,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2610,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,blanc,,fin droit,long,,,courte,sourcil marqué,perché (fil ou branche),
-2611,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
-2612,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,aucune,fin droit,,,,courte,,perché (fil ou branche),bord de l'eau
+2611,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
+2612,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,ventre jaune,fin droit,,,,courte,,perché (fil ou branche),bord de l'eau
 2613,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,court,noir,,courte,aucune,perché (fil ou branche),bord de l'eau
 2614,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,court,,,,,perché (fil ou branche),
-2615,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),vert,jaune,aucune,fin droit,,noir,sombre,,sourcil marqué,dans la végétation,
-2616,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin courbé,,,,normale,,,
+2615,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),vert,jaune,ventre jaune,fin droit,,noir,sombre,,sourcil marqué,dans la végétation,
+2616,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin courbé,,,,normale,,,
 2617,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,brun,,,,,,,sourcil marqué,,bord de l'eau
-2618,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2619,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,,courte,,perché (fil ou branche),bord de l'eau
-2620,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,moyen,,,,sourcil marqué,,
-2621,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,sombre,,,perché (fil ou branche),prairie/champ
+2618,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2619,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,,courte,,perché (fil ou branche),bord de l'eau
+2620,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,moyen,,,,sourcil marqué,,
+2621,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,sombre,,,perché (fil ou branche),prairie/champ
 2622,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,,fin droit,,noir,,,sourcil marqué,perché (fil ou branche),
-2623,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,,aucune,,court,,,courte,,,bord de l'eau
+2623,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),,,ventre jaune,,court,,,courte,,,bord de l'eau
 2624,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,,,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2625,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,fin droit,court,,sombre,courte,,perché (fil ou branche),bord de l'eau
+2625,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,fin droit,court,,sombre,courte,,perché (fil ou branche),bord de l'eau
 2626,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,court,,,,,perché (fil ou branche),
-2627,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,,courte,,,bord de l'eau
-2628,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,noir,,normale,,dans la végétation,bord de l'eau
+2627,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,,courte,,,bord de l'eau
+2628,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,noir,,normale,,dans la végétation,bord de l'eau
 2629,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,fin courbé,court,,,,,perché (fil ou branche),bord de l'eau
 2630,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,court,,sombre,courte,sourcil marqué,,bord de l'eau
-2631,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,,,sourcil marqué,dans la végétation,bord de l'eau
-2632,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,gorge pourpre,,court,,,,,,
-2633,Coereba_flaveola,Sucrier à ventre jaune,tous,"20–40 cm (merle, pigeon)",gris,jaune,aucune,fin droit,court,noir,sombre,,sourcil marqué,,
-2634,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,aucune,,court,,sombre,courte,sourcil marqué,devant des fleurs,bord de l'eau
-2635,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,,,sourcil marqué,,bord de l'eau
-2636,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,noir,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2637,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,,noir,,,,perché (fil ou branche),bord de l'eau
+2631,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,,,sourcil marqué,dans la végétation,bord de l'eau
+2632,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,gorge rouge/rousse,,court,,,,,,
+2633,Coereba_flaveola,Sucrier à ventre jaune,tous,"20–40 cm (merle, pigeon)",gris,jaune,ventre jaune,fin droit,court,noir,sombre,,sourcil marqué,,
+2634,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,ventre jaune,,court,,sombre,courte,sourcil marqué,devant des fleurs,bord de l'eau
+2635,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,,,sourcil marqué,,bord de l'eau
+2636,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,noir,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2637,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,,noir,,,,perché (fil ou branche),bord de l'eau
 2638,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,,noir,sombre,courte,,perché (fil ou branche),bord de l'eau
 2639,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,long pointu,,noir,clair,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2640,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,noir,sombre,normale,sourcil marqué,perché (fil ou branche),forêt
-2641,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,court,noir,sombre,,,,bord de l'eau
-2642,Coereba_flaveola,Sucrier à ventre jaune,tous,> 40 cm (héron),gris,jaune,aucune,fin droit,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2643,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,fin droit,,,sombre,,sourcil marqué,,bord de l'eau
+2641,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,court,noir,sombre,,,,bord de l'eau
+2642,Coereba_flaveola,Sucrier à ventre jaune,tous,> 40 cm (héron),gris,jaune,ventre jaune,fin droit,,,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2643,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,fin droit,,,sombre,,sourcil marqué,,bord de l'eau
 2644,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,jaune,,fin droit,court,,,,sourcil marqué,,
 2645,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,brun,,,court,noir,sombre,courte,sourcil marqué,perché (fil ou branche),
 2646,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,court,noir,sombre,,aucune,,bord de l'eau
@@ -2649,55 +2649,55 @@ id,espece_id,nom_fr,variante,taille,couleur_dessus,couleur_dessous,tache_vive,fo
 2648,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,,fin droit,court,noir,,courte,sourcil marqué,perché (fil ou branche),prairie/champ
 2649,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,,fin droit,,,clair,,sourcil marqué,,bord de l'eau
 2650,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin courbé,,,,,,,bord de l'eau
-2651,Coereba_flaveola,Sucrier à ventre jaune,tous,,noir,jaune,aucune,fin droit,,,,,,perché (fil ou branche),prairie/champ
-2652,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,,,sombre,,sourcil marqué,,bord de l'eau
+2651,Coereba_flaveola,Sucrier à ventre jaune,tous,,noir,jaune,ventre jaune,fin droit,,,,,,perché (fil ou branche),prairie/champ
+2652,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,,,sombre,,sourcil marqué,,bord de l'eau
 2653,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin courbé,court,,sombre,,,perché (fil ou branche),bord de l'eau
-2654,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,,,sombre,,,perché (fil ou branche),jardin/ville
-2655,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,,,gris,sombre,courte,aucune,perché (fil ou branche),bord de l'eau
+2654,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,,,sombre,,,perché (fil ou branche),jardin/ville
+2655,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,,,gris,sombre,courte,aucune,perché (fil ou branche),bord de l'eau
 2656,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),brun,,,,,,sombre,courte,,perché (fil ou branche),prairie/champ
-2657,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2658,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,,noir,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2659,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin courbé,court,,,,,perché (fil ou branche),bord de l'eau
-2660,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,noir,sombre,courte,aucune,perché (fil ou branche),
+2657,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,,gris,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2658,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,,noir,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2659,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin courbé,court,,,,,perché (fil ou branche),bord de l'eau
+2660,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,noir,sombre,courte,aucune,perché (fil ou branche),
 2661,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin droit,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2662,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2662,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,,court,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2663,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,,fin droit,,,clair,,sourcil marqué,,
-2664,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,fin droit,,,,courte,sourcil marqué,perché (fil ou branche),
-2665,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
-2666,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,,court,,sombre,,sourcil marqué,,
+2664,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,fin droit,,,,courte,sourcil marqué,perché (fil ou branche),
+2665,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,,,,,sourcil marqué,perché (fil ou branche),bord de l'eau
+2666,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,,court,,sombre,,sourcil marqué,,
 2667,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,moyen,,sombre,,aucune,au sol,
 2668,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,,,,,,bord de l'eau
-2669,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,aucune,fin droit,court,,clair,,sourcil marqué,,
+2669,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,jaune,ventre jaune,fin droit,court,,clair,,sourcil marqué,,
 2670,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,fin droit,court,noir,,normale,sourcil marqué,perché (fil ou branche),
-2671,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,aucune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
-2672,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin courbé,,,,,sourcil marqué,,bord de l'eau
+2671,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,,ventre jaune,fin droit,court,,,courte,,perché (fil ou branche),bord de l'eau
+2672,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin courbé,,,,,sourcil marqué,,bord de l'eau
 2673,Coereba_flaveola,Sucrier à ventre jaune,tous,,,blanc,,fin droit,moyen,gris,,,aucune,,jardin/ville
-2674,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,aucune,fin droit,court,noir,,courte,sourcil marqué,perché (fil ou branche),
+2674,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),,,ventre jaune,fin droit,court,noir,,courte,sourcil marqué,perché (fil ou branche),
 2675,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,,,noir,,courte,,perché (fil ou branche),
-2676,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,court,,,courte,,,bord de l'eau
-2677,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,,,noir,,,,,bord de l'eau
+2676,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,court,,,courte,,,bord de l'eau
+2677,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,,,noir,,,,,bord de l'eau
 2678,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,,noir,sombre,courte,sourcil marqué,dans la végétation,bord de l'eau
-2679,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,fin droit,,,,,,,prairie/champ
+2679,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,fin droit,,,,,,,prairie/champ
 2680,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,noir,sombre,courte,sourcil marqué,devant des fleurs,prairie/champ
 2681,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,,,court,gris,sombre,,sourcil marqué,perché (fil ou branche),
 2682,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,jaune,,fin droit,court,noir,sombre,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2683,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,fin droit,court,noir,clair,courte,,perché (fil ou branche),bord de l'eau
-2684,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,,,,,,,,bord de l'eau
-2685,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,noir,sombre,courte,,dans la végétation,bord de l'eau
-2686,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,aucune,fin droit,court,,,courte,sourcil marqué,,bord de l'eau
-2687,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,gris,aucune,,,noir,,courte,,perché (fil ou branche),bord de l'eau
-2688,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,,,,,normale,sourcil marqué,perché (fil ou branche),prairie/champ
-2689,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,fin droit,,,,,,perché (fil ou branche),
+2683,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,fin droit,court,noir,clair,courte,,perché (fil ou branche),bord de l'eau
+2684,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,,,,,,,,bord de l'eau
+2685,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,noir,sombre,courte,,dans la végétation,bord de l'eau
+2686,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,jaune,ventre jaune,fin droit,court,,,courte,sourcil marqué,,bord de l'eau
+2687,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,gris,ventre jaune,,,noir,,courte,,perché (fil ou branche),bord de l'eau
+2688,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,,,,,normale,sourcil marqué,perché (fil ou branche),prairie/champ
+2689,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,fin droit,,,,,,perché (fil ou branche),
 2690,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,,,,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
 2691,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),noir,,,,court,noir,sombre,,sourcil marqué,perché (fil ou branche),bord de l'eau
 2692,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,,long pointu,,,sombre,courte,sourcil marqué,,
 2693,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,cou irisé,,,noir,,courte,sourcil marqué,perché (fil ou branche),
 2694,Coereba_flaveola,Sucrier à ventre jaune,tous,,blanc,,,fin droit,court,noir,,normale,,perché (fil ou branche),bord de l'eau
-2695,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,aucune,,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
-2696,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,aucune,fin droit,,,,courte,,,bord de l'eau
-2697,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,aucune,fin courbé,court,,sombre,,,,
-2698,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,aucune,,,noir,,courte,sourcil marqué,perché (fil ou branche),
-2699,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,aucune,,moyen,noir,,longue,aucune,,bord de l'eau
+2695,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,blanc,ventre jaune,,court,,,courte,sourcil marqué,perché (fil ou branche),bord de l'eau
+2696,Coereba_flaveola,Sucrier à ventre jaune,tous,10–20 cm (moineau),gris,jaune,ventre jaune,fin droit,,,,courte,,,bord de l'eau
+2697,Coereba_flaveola,Sucrier à ventre jaune,tous,,,jaune,ventre jaune,fin courbé,court,,sombre,,,,
+2698,Coereba_flaveola,Sucrier à ventre jaune,tous,,gris,jaune,ventre jaune,,,noir,,courte,sourcil marqué,perché (fil ou branche),
+2699,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,ventre jaune,,moyen,noir,,longue,aucune,,bord de l'eau
 2700,Coereba_flaveola,Sucrier à ventre jaune,tous,< 10 cm (colibri),gris,,,fin droit,long,,clair,courte,sourcil marqué,,bord de l'eau
 2701,Zenaida_aurita,Tourterelle à queue carrée,tous,"20–40 cm (merle, pigeon)",noir,,,,court,noir,,,tache sur le cou,,prairie/champ
 2702,Zenaida_aurita,Tourterelle à queue carrée,tous,,brun,brun,,fin courbé,,,,,,au sol,
