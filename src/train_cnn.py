@@ -47,7 +47,6 @@ parser.add_argument("--epochs", type=int, default=12, help="nombre maximum d'ép
 parser.add_argument("--seed", type=int, default=42, help="graine du hasard")
 parser.add_argument("--out", default="runs", help="dossier des résultats")
 parser.add_argument("--mlflow", action="store_true", help="enregistrer l'entraînement dans MLflow")
-parser.add_argument("--label_smoothing", type=float, default=0.0, help="0 = désactivé ; 0.1 = la bonne espèce vaut 90 %")
 args = parser.parse_args()
 
 # Même graine = même découpage et mêmes tirages au hasard = mêmes résultats
@@ -100,7 +99,7 @@ model, tete = build_model(args.model, len(especes))
 model = model.to(device)
 
 # La loss : la mesure d'erreur que l'entraînement fait baisser (CrossEntropy = classification).
-loss_fn = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
+loss_fn = nn.CrossEntropyLoss()
 
 
 def entrainer(loader, optimizer):
@@ -145,7 +144,6 @@ if args.mlflow:
     mlflow.start_run(run_name=args.model)
     mlflow.log_params({"model": args.model, "epochs": args.epochs, "seed": args.seed, "batch": BATCH,
                        "lr": LR, "epoques_gelees": EPOQUES_GELEES, "patience": PATIENCE,
-                       "label_smoothing": args.label_smoothing,
                        "n_classes": len(especes), "n_train": len(train_set)})
 
 
