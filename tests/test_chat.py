@@ -109,7 +109,9 @@ def test_missing_chat_model_gives_503(monkeypatch, tmp_path):
     chat_mode.get_engine.cache_clear()
     response = TestClient(app).post("/chat?region=europe", json={"reponses": {}})
     assert response.status_code == 503
-    assert "notebook 03" in response.json()["detail"]
+    # message pour l'utilisateur, sans détail technique
+    assert "pas encore disponible" in response.json()["detail"]
+    assert "notebook" not in response.json()["detail"]
 
 
 def test_chat_signale_les_reponses_incoherentes(monkeypatch):
@@ -119,7 +121,8 @@ def test_chat_signale_les_reponses_incoherentes(monkeypatch):
     result = engine.tour({"couleur_dessus": "gris", "taille": "> 40 cm (héron)"})
     assert result.predictions[0][0]["id"] == "B"
     assert result.incoherences == ["« > 40 cm (héron) »"]
-    assert "ne lui correspondent pas" in chat_mode.phrase(result)
+    texte = chat_mode.phrase(result)
+    assert "Oiseau B" in texte and "ne lui correspond pas" in texte   # l'espèce reste proposée, la réponse est signalée
 
 
 def test_chat_pose_au_moins_3_questions_meme_quand_il_est_sur(client):
@@ -127,3 +130,21 @@ def test_chat_pose_au_moins_3_questions_meme_quand_il_est_sur(client):
     body = client.post("/chat", json={"reponses": {"couleur_dessus": "gris"}}).json()
     assert body["termine"] is False
     assert body["question_suivante"] is not None
+
+
+def test_que_des_je_ne_sais_pas_ne_propose_pas_d_espece(monkeypatch):
+    monkeypatch.setattr(config, "CHAT_MIN_REPONSES", 0)
+    engine = chat_mode.ChatEngine(fake_artefact())
+    result = engine.tour({a: "je ne sais pas" for a in ATTRIBUTS})
+    assert result.termine is True and result.nb_reponses == 0
+    texte = chat_mode.phrase(result)
+    assert "probablement" not in texte and "Oiseau" not in texte
+
+
+def test_conclusion_peu_sure_ne_dit_pas_probablement(monkeypatch):
+    engine = chat_mode.ChatEngine(fake_artefact())
+    result = engine.tour({"couleur_dessus": "gris"})
+    result.termine = True                 # on force la fin avec une 1re espèce à 90 %
+    assert "probablement" in chat_mode.phrase(result)
+    monkeypatch.setattr(config, "CHAT_CONFIANCE_MIN", 0.95)   # 90 % devient « pas assez sûr »
+    assert "Je ne peux pas trancher" in chat_mode.phrase(result)

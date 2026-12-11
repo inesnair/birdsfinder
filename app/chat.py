@@ -143,15 +143,27 @@ def get_engine(region: str) -> ChatEngine:
 
 
 def phrase(result: ChatResult) -> str:
-    """Petit message lisible pour la démo."""
+    """La phrase affichée à l'utilisateur à chaque tour."""
     if result.nb_reponses == 0 and not result.termine:
         return "Réponds à quelques questions, je cherche l'oiseau avec toi."
+    if result.nb_reponses == 0:
+        # Que des « je ne sais pas » : le modèle n'a rien appris sur l'oiseau, on ne propose pas d'espèce
+        return ("Avec seulement des « je ne sais pas », je ne peux pas trouver l'oiseau. "
+                "Recommence et réponds au moins à une ou deux questions, même approximativement.")
     espece, p = result.predictions[0]
     pct = round(p * 100)
     if result.termine and result.incoherences:
-        return (f"Aucune des {len(result.predictions)} espèces que je connais ne correspond à toutes tes réponses. "
-                f"La plus proche est {espece['fr']} ({pct} %), mais ces réponses ne lui correspondent pas : "
-                f"{', '.join(result.incoherences)}. C'est sans doute un oiseau que je ne connais pas.")
+        # On garde l'espèce et son pourcentage, mais on signale la réponse qui ne colle pas
+        reponses = ", ".join(result.incoherences)
+        if len(result.incoherences) == 1:
+            doute = f"ta réponse {reponses} ne lui correspond pas d'habitude. Vérifie-la"
+        else:
+            doute = f"tes réponses {reponses} ne lui correspondent pas d'habitude. Vérifie-les"
+        return (f"C'est peut-être un(e) {espece['fr']} ({pct} %), mais {doute} : "
+                "sinon, c'est peut-être un oiseau que je ne connais pas.")
+    if result.termine and p < config.CHAT_CONFIANCE_MIN:
+        return (f"Je ne peux pas trancher. La piste la plus probable est {espece['fr']} ({pct} %), "
+                "mais je n'en suis pas sûr : vérifie avec un guide ou une autre photo.")
     if result.termine:
         return f"Parmi les {len(result.predictions)} espèces que je connais, c'est probablement un(e) {espece['fr']} ({pct} %)."
     return f"Pour l'instant je pense à {espece['fr']} ({pct} %). Une question pour affiner :"

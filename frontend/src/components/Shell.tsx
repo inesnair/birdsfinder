@@ -46,7 +46,8 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
 
       {demoMode && (
         <p className="demo-banner">
-          Mode démo : le compte est fictif et tes observations restent sur cet appareil.
+          Mode démo : le compte est fictif et tes observations restent sur cet appareil. La photo à identifier est envoyée
+          au serveur du projet pour l'analyse, puis oubliée.
         </p>
       )}
 

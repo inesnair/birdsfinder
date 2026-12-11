@@ -20,8 +20,11 @@ export function About() {
           Un réseau de neurones convolutif (ConvNeXt-Tiny, pré-entraîné sur ImageNet puis spécialisé sur nos oiseaux) calcule
           un score pour chacune des espèces de la zone.
         </li>
-        <li>Les scores sont convertis en pourcentages ; les trois plus élevés sont affichés.</li>
-        <li>Sous 80 %, l'application signale qu'elle n'est pas sûre d'elle.</li>
+        <li>Les scores sont convertis en pourcentages. À 80 % ou plus, les trois espèces les plus probables sont affichées.</li>
+        <li>
+          Sous 80 %, l'application ne donne qu'une piste et signale qu'elle n'est pas sûre d'elle ; aux Antilles, elle propose
+          un questionnaire pour trancher.
+        </li>
       </ol>
       <p>
         {config.inference === "onnx"
@@ -65,7 +68,10 @@ export function About() {
 
       <h2>Limites connues</h2>
       <ul>
-        <li>Chaque modèle ne connaît que les espèces de sa zone : face à un autre oiseau, il répond quand même l'espèce la plus proche.</li>
+        <li>
+          Chaque modèle ne connaît que les espèces de sa zone. Face à un autre oiseau, il ne peut que s'en approcher : c'est pour
+          cela qu'il ne propose pas d'espèce sous 80 % de confiance, et qu'une photo sans oiseau est refusée.
+        </li>
         <li>Le pourcentage n'est pas une probabilité calibrée : 90 % ne veut pas dire « juste 9 fois sur 10 ».</li>
         <li>Les scores de test sont un peu optimistes, car des photos d'un même observateur peuvent être à la fois en entraînement et en test.</li>
         <li>Les espèces de chaque zone diffèrent : comparer les deux zones n'isole pas l'effet de la géographie.</li>

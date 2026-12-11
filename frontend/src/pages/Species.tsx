@@ -10,8 +10,8 @@ export function SpeciesPage() {
     <section className="page">
       <h1>Espèces connues {zoneIn(region.id)}</h1>
       <p className="lead">
-        Le modèle de cette zone reconnaît ces {region.classes.length} espèces, et seulement elles. Pour un autre oiseau, il
-        proposera l'espèce la plus ressemblante, en général avec une confiance basse.
+        Le modèle de cette zone reconnaît ces {region.classes.length} espèces, et seulement elles. Face à un autre oiseau, sa
+        confiance est en général basse : sous 80 %, l'application ne donne qu'une piste et le signale.
       </p>
       {m && (
         <dl className="model-facts">

@@ -1,0 +1,5 @@
+{
+  "_source": "Modèle déployé (ConvNeXt-Tiny, graine 42), noté une seule fois sur ses photos de test : notebooks 02 antilles et europe.",
+  "antilles": {"test_acc": 0.881, "test_top3": 0.993, "macro_f1": 0.877, "n_test": 143},
+  "europe": {"test_acc": 0.827, "test_top3": 0.993, "macro_f1": 0.825, "n_test": 139}
+}

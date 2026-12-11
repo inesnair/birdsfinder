@@ -25,7 +25,16 @@ FRONTEND_DIST = Path(os.getenv("FRONTEND_DIST", BASE_DIR / "frontend" / "dist"))
 # Adresse du vrai site (GitHub Pages) : la racine de l'API y redirige quand le front n'est pas embarqué
 FRONT_URL = os.getenv("FRONT_URL", "")
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
-MODEL_VERSION = os.getenv("MODEL_VERSION", "api-locale")
+# Version affichée de chaque modèle : une par zone (avant, la même version « antilles » s'affichait en Métropole)
+MODEL_VERSIONS = {
+    "antilles": os.getenv("MODEL_VERSION_ANTILLES", "convnext-tiny-antilles-v2"),
+    "europe": os.getenv("MODEL_VERSION_EUROPE", "convnext-tiny-europe-v1"),
+}
+# Scores des modèles déployés sur leurs photos de test (notebooks 02) : affichés par le site (pages Espèces, À propos)
+METRICS_JSON = Path(os.getenv("METRICS_JSON", BASE_DIR / "data" / "metriques_modeles.json"))
+# En ligne : on charge les modèles dès le démarrage du serveur (en arrière-plan),
+# pour que la 1re photo après une période sans visite n'attende pas leur chargement
+PRECHARGER_MODELES = os.getenv("PRECHARGER_MODELES", "0") == "1"
 
 # Page /docs (Swagger) protégée par un identifiant et un mot de passe.
 # Mot de passe vide (en local) = /docs ouvert. En ligne, il est réglé dans Cloud Run, jamais dans le code.
@@ -55,6 +64,8 @@ CHAT_MIN_GAIN = float(os.getenv("CHAT_MIN_GAIN", "0.02"))  # gain d'information 
 CHAT_MIN_REPONSES = int(os.getenv("CHAT_MIN_REPONSES", "3"))  # au moins 3 vraies réponses avant de conclure
 # Réponse donnée par moins de 10 % des observateurs de l'espèce (d'après les fiches) = elle ne lui correspond pas
 CHAT_SEUIL_INCOHERENCE = float(os.getenv("CHAT_SEUIL_INCOHERENCE", "0.10"))
+# En dessous, le questionnaire ne dit pas « probablement » : il dit qu'il ne peut pas trancher
+CHAT_CONFIANCE_MIN = float(os.getenv("CHAT_CONFIANCE_MIN", "0.5"))
 
 
 def region_files(region: str) -> tuple[Path, Path]:

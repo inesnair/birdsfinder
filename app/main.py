@@ -3,6 +3,7 @@ import io
 import json
 import logging
 import secrets
+import threading
 import time
 from pathlib import Path
 
@@ -148,12 +149,46 @@ def chat_engine_dependency(region: str = Depends(region_dependency)):
     try:
         return chat_mode.get_engine(region)
     except chat_mode.ChatModelNotAvailable as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        # Le détail technique va dans les logs ; l'utilisateur reçoit une phrase qu'il peut comprendre
+        logger.warning("questionnaire indisponible region=%s : %s", region, exc)
+        raise HTTPException(
+            status_code=503,
+            detail=f"Le questionnaire n'est pas encore disponible pour la zone {config.REGION_LABELS[region]}.",
+        ) from exc
 
 
 def _question(engine, attribut: str) -> ChatQuestion:
     return ChatQuestion(attribut=attribut, texte=engine.questions[attribut],
                         choix=engine.valeurs[attribut] + [chat_mode.JE_NE_SAIS_PAS])
+
+
+# ---------- Préchargement des modèles (démarrage à froid sur Cloud Run) ----------
+def _precharger():
+    """Charge tous les modèles une fois. Une erreur ici n'est pas grave : la route concernée la redira."""
+    debut = time.perf_counter()
+    for region in config.REGION_LABELS:
+        try:
+            inference.get_predictor(region)
+        except inference.ModelNotAvailable as exc:
+            logger.warning("préchargement photo region=%s : %s", region, exc)
+        try:
+            chat_mode.get_engine(region)
+        except chat_mode.ChatModelNotAvailable:
+            pass  # pas de questionnaire pour cette zone
+    try:
+        bird_filter._load()
+    except bird_filter.FilterNotAvailable as exc:
+        logger.warning("préchargement pré-filtre : %s", exc)
+    logger.info("modèles préchargés en %.1f s", time.perf_counter() - debut)
+
+
+@app.on_event("startup")
+def precharger_modeles():
+    """En ligne (PRECHARGER_MODELES=1), le serveur charge les modèles dès qu'il démarre, en arrière-plan.
+    Le site appelle /manifest à l'ouverture de la page : le serveur se réveille et charge les modèles
+    pendant que l'utilisateur choisit sa photo."""
+    if config.PRECHARGER_MODELES:
+        threading.Thread(target=_precharger, daemon=True).start()
 
 
 # ---------- Routes ----------
@@ -169,11 +204,15 @@ def home():
 def manifest():
     """Même format que manifest.json publié sur le Hugging Face Hub : utilisé par le front en mode "api"."""
     regions_out = {}
+    metriques = {}
+    if config.METRICS_JSON.exists():
+        metriques = json.loads(config.METRICS_JSON.read_text(encoding="utf-8"))
     for region, label in config.REGION_LABELS.items():
         model_path, classes_json = config.region_files(region)
         if not model_path.exists() or not classes_json.exists():
             continue
         names = json.loads(classes_json.read_text(encoding="utf-8"))
+        scores = metriques.get(region)
         # Ordre des classes = ordre alphabétique des dossiers (ImageFolder), comme à l'entraînement
         classes = [
             {"id": slug, "fr": names[slug].get("fr", slug), "sci": names[slug].get("sci") or slug.replace("_", " ")}
@@ -181,14 +220,17 @@ def manifest():
         ]
         regions_out[region] = {
             "label": label,
-            "version": config.MODEL_VERSION,
-            "architecture": "pytorch",
+            "version": config.MODEL_VERSIONS[region],
+            "architecture": "ConvNeXt-Tiny",
             "img_size": 224,
             "resize": 256,
             "mean": [0.485, 0.456, 0.406],
             "std": [0.229, 0.224, 0.225],
             "classes": classes,
+            "chat": config.chat_model_file(region).exists(),  # le questionnaire existe-t-il pour cette zone ?
         }
+        if scores:
+            regions_out[region]["metrics"] = scores
     return {"updated_at": None, "regions": regions_out}
 
 

@@ -30,10 +30,16 @@ export function ChatMode({ region }: { region: RegionModel }) {
     })
       .then(async (r) => {
         const body = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(body.detail || `L'API a répondu ${r.status}.`);
+        if (r.status === 503) throw new Error(body.detail || "Le questionnaire n'est pas disponible pour le moment.");
+        if (!r.ok) {
+          console.error("mode chat", r.status, body);   // le détail technique reste dans la console
+          throw new Error("Le questionnaire n'a pas pu répondre. Réessaie dans un instant.");
+        }
         setTurn(body as ChatTurn);
       })
-      .catch((e: Error) => setError(e.message));
+      .catch((e: Error) =>
+        setError(e instanceof TypeError ? "Impossible de joindre le serveur. Vérifie ta connexion et réessaie." : e.message),
+      );
   }, [reponses, region.id]);
 
   if (config.inference !== "api") {
@@ -68,6 +74,8 @@ export function ChatMode({ region }: { region: RegionModel }) {
 
       {turn.termine && (
         <>
+          {/* Que des « je ne sais pas » : aucune espèce n'est proposée */}
+          {turn.nb_reponses > 0 && (
           <ol className="alternatives" aria-label="Espèces les plus probables">
             {turn.predictions.map((p) => (
               <li key={p.species_id}>
@@ -76,6 +84,7 @@ export function ChatMode({ region }: { region: RegionModel }) {
               </li>
             ))}
           </ol>
+          )}
           <button type="button" className="btn ghost small" onClick={() => setReponses({})}>
             Recommencer les questions
           </button>

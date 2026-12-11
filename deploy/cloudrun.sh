@@ -45,7 +45,7 @@ gcloud run deploy "$SERVICE" \
   --concurrency 4 --min-instances 0 --max-instances 2 \
   --timeout 120 \
   --allow-unauthenticated \
-  --update-env-vars "CORS_ORIGINS=$FRONT,FRONT_URL=$FRONT/birdsfinder/,MODEL_VERSION=convnext-tiny-antilles-v2" \
+  --update-env-vars "CORS_ORIGINS=$FRONT,FRONT_URL=$FRONT/birdsfinder/,PRECHARGER_MODELES=1" \
   --quiet
 
 URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --format 'value(status.url)')

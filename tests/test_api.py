@@ -153,6 +153,39 @@ def test_manifest_lists_regions_with_models(client, monkeypatch, tmp_path):
     europe = body["regions"]["europe"]
     assert [c["id"] for c in europe["classes"]] == ["Erithacus_rubecula", "Turdus_merula"]  # ordre alphabétique
     assert europe["classes"][0]["sci"] == "Erithacus rubecula"
+    assert europe["version"] == config.MODEL_VERSIONS["europe"]   # une version par zone, pas celle des Antilles
+
+
+def test_manifest_gives_scores_and_chat_availability(client, monkeypatch, tmp_path):
+    model = tmp_path / "antilles.pt"
+    model.write_bytes(b"x")
+    classes = tmp_path / "classes.json"
+    classes.write_text('{"Coereba_flaveola": {"fr": "Sucrier à ventre jaune"}}', encoding="utf-8")
+    scores = tmp_path / "metriques.json"
+    scores.write_text('{"antilles": {"test_acc": 0.881, "test_top3": 0.993}}', encoding="utf-8")
+    chat = tmp_path / "chat_antilles.joblib"
+    chat.write_bytes(b"x")
+    monkeypatch.setattr(config, "MODEL_PATH", model)
+    monkeypatch.setattr(config, "CLASSES_JSON", classes)
+    monkeypatch.setattr(config, "METRICS_JSON", scores)
+    monkeypatch.setattr(config, "CHAT_MODEL_PATH", chat)
+    monkeypatch.setattr(config, "MODEL_PATH_EUROPE", tmp_path / "absent.pt")
+    antilles = client.get("/manifest").json()["regions"]["antilles"]
+    assert antilles["metrics"]["test_acc"] == 0.881
+    assert antilles["chat"] is True
+
+
+def test_real_species_names_are_the_same_for_photo_and_chat():
+    # Même nom pour une espèce dans le mode photo et dans le questionnaire
+    import csv
+    import json
+
+    noms_photo = {k: v["fr"] for k, v in json.loads(config.CLASSES_JSON.read_text(encoding="utf-8")).items()}
+    chemin = config.BASE_DIR / "data" / "bloc03" / "observations_simulees_antilles.csv"
+    with chemin.open(encoding="utf-8") as f:
+        noms_chat = {ligne["espece_id"]: ligne["nom_fr"] for ligne in csv.DictReader(f)}
+    for espece, nom in noms_chat.items():
+        assert noms_photo[espece] == nom, espece
 
 
 # ---------- Pré-filtre « est-ce un oiseau ? » et seuil de bascule ----------

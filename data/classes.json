@@ -1,10 +1,10 @@
 {
   "Bubulcus_ibis": {
-    "fr": "Héron garde-boeufs, Pique bœufs",
+    "fr": "Héron garde-bœufs",
     "sci": "Bubulcus ibis"
   },
   "Coereba_flaveola": {
-    "fr": "Sucrier à poitrine jaune, Sucrier à ventre jaune, Sucrier falle jaune, Sucrier cage",
+    "fr": "Sucrier à ventre jaune",
     "sci": "Coereba flaveola"
   },
   "Eulampis_jugularis": {
@@ -24,7 +24,7 @@
     "sci": "Mimus gilvus"
   },
   "Orthorhyncus_cristatus": {
-    "fr": "Campyloptère huppé",
+    "fr": "Colibri huppé",
     "sci": "Orthorhyncus cristatus"
   },
   "Quiscalus_lugubris": {

@@ -102,8 +102,9 @@ export function Identify() {
   // Seuil de bascule : sous 80 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
   const uncertain = !!top && top.confidence < config.uncertainThreshold;
   // Le mode chat a besoin de l'API (version en ligne ONNX : pas de chat, on garde l'ancien affichage)
-  const chatAvailable = config.inference === "api";
-  const switchToChat = chatAvailable && uncertain;
+  // et d'un questionnaire entraîné pour la zone (aujourd'hui : Antilles seulement)
+  const chatAvailable = config.inference === "api" && region?.chat !== false;
+  const switchToChat = config.inference === "api" && uncertain;
 
   return (
     <section className="page identify">
@@ -182,7 +183,12 @@ export function Identify() {
                   <p className="hint">{(status.progress.loaded / 1048576).toFixed(1).replace(".", ",")} Mo</p>
                 </>
               ) : (
-                <p>{status.needsDownload && !status.progress ? "Préparation du modèle…" : "Analyse de la photo…"}</p>
+                <>
+                  <p>{status.needsDownload && !status.progress ? "Préparation du modèle…" : "Analyse de la photo…"}</p>
+                  {config.inference === "api" && (
+                    <p className="hint">La première analyse peut prendre jusqu'à 30 secondes, le temps que le serveur se réveille.</p>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -219,7 +225,10 @@ export function Identify() {
                   <p>
                     <strong>Je ne suis pas assez sûr de moi</strong> ({top.species.fr} à {pct(top.confidence)}, sous le
                     seuil de {pct(config.uncertainThreshold)}). Ce n'est peut-être pas une des {region.classes.length}{" "}
-                    espèces que je connais. Si c'en est une, réponds à quelques questions pour m'aider.
+                    espèces que je connais.{" "}
+                    {chatAvailable
+                      ? "Si c'en est une, réponds à quelques questions pour m'aider."
+                      : "Essaie avec une photo plus nette, où l'oiseau est plus grand. Le questionnaire n'existe pour l'instant que pour les Antilles."}
                   </p>
                   {otherZone && (
                     <button type="button" className="btn ghost small" onClick={() => setRegion(otherZone.id)}>
@@ -228,8 +237,12 @@ export function Identify() {
                   )}
                 </div>
               )}
-              <h2>Décris l'oiseau</h2>
-              <ChatMode region={region} />
+              {chatAvailable && (
+                <>
+                  <h2>Décris l'oiseau</h2>
+                  <ChatMode region={region} />
+                </>
+              )}
             </>
           )}
 
@@ -310,6 +323,7 @@ export function Identify() {
               <p>
                 Je reconnais {region.classes.length} espèces {region.id === "europe" ? "de France métropolitaine" : "des Antilles françaises"}.
                 Change de zone en haut de l'écran si ton oiseau vient d'ailleurs.
+                {config.inference === "api" && !chatAvailable && " Sans photo, le questionnaire n'est disponible que pour les Antilles."}
               </p>
               <a href="#/especes">Voir la liste des espèces</a>
             </aside>

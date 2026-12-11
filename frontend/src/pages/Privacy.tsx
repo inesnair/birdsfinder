@@ -12,7 +12,8 @@ export function Privacy() {
       </p>
       {demoMode && (
         <p className="notice plain">
-          Cette version fonctionne en mode démo : aucune donnée ne quitte ton appareil, le compte est fictif.
+          Cette version fonctionne en mode démo : le compte est fictif et tes observations restent sur ton appareil.
+          La photo à identifier est envoyée au serveur du projet pour l'analyse, puis oubliée (voir le tableau ci-dessous).
         </p>
       )}
 

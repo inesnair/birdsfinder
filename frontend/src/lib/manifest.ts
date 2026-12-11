@@ -25,6 +25,7 @@ export interface RegionModel {
   std: number[];
   metrics?: { test_acc?: number; test_top3?: number; macro_f1?: number; n_test?: number };
   classes: Species[];
+  chat?: boolean; // false = pas de questionnaire pour cette zone (aujourd'hui : seulement les Antilles)
 }
 
 export interface Manifest {
