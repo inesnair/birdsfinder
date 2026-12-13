@@ -1,6 +1,8 @@
-// Le "manifeste" décrit les modèles : une entrée par zone, avec ses espèces.
-// Il est servi par l'API FastAPI (GET /manifest).
+// Le "manifeste" décrit les modèles en ligne : une entrée par zone, avec ses espèces.
+// Il est publié sur le Hugging Face Hub par src/publish_model.py (depuis Colab),
+// ou servi par l'API FastAPI (GET /manifest) en mode "api".
 import { config } from "../config";
+import { mockManifest } from "./mock";
 
 export type RegionId = "antilles" | "europe";
 
@@ -15,6 +17,8 @@ export interface RegionModel {
   label: string;
   version: string;
   architecture: string;
+  file?: string; // chemin du .onnx relatif à VITE_MODELS_BASE_URL
+  size_mb?: number;
   img_size: number;
   resize: number;
   mean: number[];
@@ -32,7 +36,15 @@ export interface Manifest {
 export const REGION_ORDER: RegionId[] = ["antilles", "europe"];
 
 export async function loadManifest(): Promise<Manifest> {
-  const response = await fetch(`${config.apiBaseUrl}/manifest`, { cache: "no-cache" });
+  if (config.inference === "mock") return mockManifest;
+  const url =
+    config.inference === "api"
+      ? `${config.apiBaseUrl}/manifest`
+      : `${config.modelsBaseUrl}manifest.json`;
+  if (config.inference === "onnx" && !config.modelsBaseUrl) {
+    throw new Error("Adresse des modèles non configurée (VITE_MODELS_BASE_URL).");
+  }
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Liste des modèles introuvable (${response.status}).`);
   const manifest = (await response.json()) as Manifest;
   for (const [id, model] of Object.entries(manifest.regions)) {

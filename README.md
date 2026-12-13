@@ -14,9 +14,8 @@ Site React (GitHub Pages) ──► API FastAPI (Google Cloud Run, Paris)
                                  1. pré-filtre : est-ce un oiseau ?
                                  2. CNN de la zone : top 3 des espèces
                                  3. confiance < 80 % : bascule vers le mode chat
+                              ──► Supabase (UE) : comptes Google, ornithotèque
 ```
-
-Sur le site, le compte et l'ornithotèque fonctionnent en mode démo : tout reste dans le navigateur.
 
 - 10 espèces par zone (Antilles, Europe), un modèle par zone.
 - Les modèles sont entraînés sur Google Colab (notebooks 01 et 02) ; le modèle du chat est entraîné en local (notebook 03).
@@ -36,10 +35,6 @@ python -m uvicorn app.main:app --reload
 Puis **http://localhost:8000/docs** (documentation interactive). La collection Bruno du dossier `bruno/` rejoue la démo (photo facile, photo piège, pas d'oiseau, chat, erreurs).
 
 Avec Docker : `docker build -t birdsfinder . && docker run -p 8000:8000 birdsfinder`.
-
-## Mise en ligne de l'API (Google Cloud Run)
-
-L'API tourne sur Google Cloud Run, région Paris. Elle a été déployée depuis Cloud Shell avec `bash deploy/cloudrun.sh` : Google construit l'image Docker à partir du `Dockerfile`, puis la met en ligne.
 
 ## Les modèles
 
@@ -88,6 +83,14 @@ python -m src.train_cnn --model convnext_tiny --epochs 12 --seed 42 --data dossi
 
 Les entraînements sont suivis dans MLflow (`mlflow ui`).
 
+## Empreinte carbone (CodeCarbon)
+
+```bash
+python -m src.mesure_carbone chemin/vers/photos --region antilles
+```
+
+Mesure le coût d'une identification (pré-filtre + CNN) ; résultat dans `reports/emissions.csv`.
+
 ## Tests et CI
 
 ```bash
@@ -95,7 +98,7 @@ pip install -r requirements-ci.txt
 pytest -q
 ```
 
-Les tests utilisent un modèle factice (pas besoin des vrais modèles). La CI GitHub Actions lance le lint, les tests et la construction de l'image Docker à chaque push. Un second workflow, lancé à la main, publie le site sur GitHub Pages.
+Les tests utilisent un modèle factice (pas besoin des vrais modèles). La CI GitHub Actions lance le lint, les tests et la construction de l'image Docker à chaque push ; un second workflow publie le site sur GitHub Pages.
 
 ## Structure
 
@@ -103,13 +106,14 @@ Les tests utilisent un modèle factice (pas besoin des vrais modèles). La CI Gi
 app/          API FastAPI : main.py (routes), inference.py (modèle photo), bird_filter.py (pré-filtre), chat.py (mode chat), config.py
 src/          build_antilles_dataset.py (dataset), train_cnn.py + common.py (entraînement),
               generate_observations.py + chat_model.py + chat_attributes.py (mode chat),
-              make_classes_json.py (noms des espèces pour l'API)
+              make_classes_json.py, mesure_carbone.py, supabase_admin.py
 notebooks/    01 dataset, 02 entraînement, 03 mode chat
 models/       modèles entraînés (Git LFS)
 data/         noms des espèces, fiches et observations du mode chat
 bruno/        collection de requêtes pour la démo
 frontend/     site React
-deploy/       cloudrun.sh (mise en ligne de l'API sur Cloud Run)
+supabase/     schema.sql (tables, règles de sécurité)
+deploy/       cloudrun.sh (mise en ligne de l'API)
 tests/        tests pytest
 docs/rgpd/    registre des traitements
 ```

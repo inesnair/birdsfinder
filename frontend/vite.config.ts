@@ -6,5 +6,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
   plugins: [react()],
+  // onnxruntime-web charge lui-même ses fichiers .wasm (copiés dans public/ort par scripts/copy-ort.mjs)
+  optimizeDeps: { exclude: ["onnxruntime-web"] },
   build: { target: "es2020", chunkSizeWarningLimit: 1200 },
 });

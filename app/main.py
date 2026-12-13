@@ -202,7 +202,7 @@ def home():
 
 @app.get("/manifest")
 def manifest():
-    """Les zones, leurs espèces et leurs scores : le site l'appelle à l'ouverture de la page."""
+    """Même format que manifest.json publié sur le Hugging Face Hub : utilisé par le front en mode "api"."""
     regions_out = {}
     metriques = {}
     if config.METRICS_JSON.exists():

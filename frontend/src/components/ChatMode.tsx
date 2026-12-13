@@ -21,6 +21,7 @@ export function ChatMode({ region }: { region: RegionModel }) {
 
   // À chaque nouvelle réponse : on demande la question suivante (ou le résultat final)
   useEffect(() => {
+    if (config.inference !== "api") return;
     setError(null);
     fetch(`${config.apiBaseUrl}/chat?region=${encodeURIComponent(region.id)}`, {
       method: "POST",
@@ -41,6 +42,9 @@ export function ChatMode({ region }: { region: RegionModel }) {
       );
   }, [reponses, region.id]);
 
+  if (config.inference !== "api") {
+    return <div className="notice plain"><p>Le mode chat a besoin de l'API du projet (build avec VITE_INFERENCE=api).</p></div>;
+  }
   if (error) return <div className="notice danger"><p>{error}</p></div>;
   if (!turn) return <p className="hint">Préparation des questions…</p>;
 

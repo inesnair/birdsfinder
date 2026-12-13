@@ -15,6 +15,34 @@ export async function loadImage(file: Blob): Promise<HTMLImageElement> {
 }
 
 /**
+ * Même prétraitement que src/common.py (eval_transform) :
+ * côté le plus court ramené à `resize`, recadrage central `size` x `size`,
+ * puis normalisation ImageNet. Résultat : tenseur [1, 3, size, size] (ordre CHW).
+ */
+export function imageToTensorData(img: HTMLImageElement, resize: number, size: number, mean: number[], std: number[]): Float32Array {
+  const scale = resize / Math.min(img.naturalWidth, img.naturalHeight);
+  const w = Math.round(img.naturalWidth * scale);
+  const h = Math.round(img.naturalHeight * scale);
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new Error("Le navigateur ne permet pas d'analyser l'image.");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, -Math.round((w - size) / 2), -Math.round((h - size) / 2), w, h);
+  const { data } = ctx.getImageData(0, 0, size, size);
+  const plane = size * size;
+  const out = new Float32Array(3 * plane);
+  for (let i = 0; i < plane; i++) {
+    for (let c = 0; c < 3; c++) {
+      out[c * plane + i] = (data[i * 4 + c] / 255 - mean[c]) / std[c];
+    }
+  }
+  return out;
+}
+
+/**
  * Copie de la photo sans aucune métadonnée (ni GPS, ni appareil, ni date) :
  * l'image est redessinée puis réencodée en JPEG, au plus `maxSide` pixels.
  * Utilisée avant d'envoyer une photo de correction.

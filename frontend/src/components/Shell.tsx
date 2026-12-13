@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { config } from "../config";
+import { config, demoMode } from "../config";
 import { useApp } from "../state/app";
 import { ZoneSwitch } from "./ZoneSwitch";
 
@@ -44,7 +44,7 @@ export function Shell({ route, children }: { route: string; children: ReactNode 
         <ZoneSwitch />
       </header>
 
-      {(
+      {demoMode && (
         <p className="demo-banner">
           Mode démo : le compte est fictif et tes observations restent sur cet appareil. La photo à identifier est envoyée
           au serveur du projet pour l'analyse, puis oubliée.

@@ -4,14 +4,16 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/copy-ort.mjs && vite",
+    "build": "node scripts/copy-ort.mjs && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.1.0",
     "@fontsource/atkinson-hyperlegible": "^5.1.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "onnxruntime-web": "^1.20.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

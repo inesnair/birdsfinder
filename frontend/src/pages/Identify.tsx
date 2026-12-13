@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { config } from "../config";
-import { classify, type Prediction } from "../lib/classifier";
+import { classify, isModelCached, type Prediction, type Progress } from "../lib/classifier";
 import { isPhoneOrTablet } from "../lib/device";
 import { readPhotoMetadata, type PhotoMetadata } from "../lib/exif";
 import { loadImage } from "../lib/image";
@@ -24,7 +24,7 @@ export interface PickedPhoto {
 
 type Status =
   | { kind: "idle" }
-  | { kind: "working" }
+  | { kind: "working"; progress: Progress | null; needsDownload: boolean }
   | { kind: "done"; isBird: boolean; predictions: Prediction[]; model: RegionModel }
   | { kind: "error"; message: string };
 
@@ -49,9 +49,12 @@ export function Identify() {
     setPanel(null);
     setChat(false);
     (async () => {
-      setStatus({ kind: "working" });
+      const needsDownload = !(await isModelCached(region));
+      setStatus({ kind: "working", progress: null, needsDownload });
       try {
-        const { isBird, predictions } = await classify(region, photo.file);
+        const { isBird, predictions } = await classify(region, photo.img, photo.file, (progress) => {
+          if (runId.current === id) setStatus({ kind: "working", progress, needsDownload });
+        });
         if (runId.current === id) setStatus({ kind: "done", isBird, predictions, model: region });
       } catch (e) {
         if (runId.current === id) setStatus({ kind: "error", message: (e as Error).message });
@@ -98,9 +101,10 @@ export function Identify() {
   const top = done?.predictions[0];
   // Seuil de bascule : sous 80 % pour la 1re espèce, on n'affiche pas d'espèce, on passe en mode chat
   const uncertain = !!top && top.confidence < config.uncertainThreshold;
-  // Le mode chat a besoin d'un questionnaire entraîné pour la zone (aujourd'hui : Antilles seulement)
-  const chatAvailable = region?.chat !== false;
-  const switchToChat = uncertain;
+  // Le mode chat a besoin de l'API (version en ligne ONNX : pas de chat, on garde l'ancien affichage)
+  // et d'un questionnaire entraîné pour la zone (aujourd'hui : Antilles seulement)
+  const chatAvailable = config.inference === "api" && region?.chat !== false;
+  const switchToChat = config.inference === "api" && uncertain;
 
   return (
     <section className="page identify">
@@ -117,7 +121,9 @@ export function Identify() {
               <p className="lead">
                 Photographie un oiseau {region ? (region.id === "europe" ? "de France métropolitaine" : "des Antilles françaises") : ""}.
                 {" "}
-                La photo est analysée par l'API du projet, puis oubliée.
+                {config.inference === "api"
+                  ? "La photo est analysée par l'API du projet, puis oubliée."
+                  : "L'analyse se fait sur ton appareil\u00a0: la photo n'est envoyée nulle part."}
               </p>
             </div>
           )}
@@ -167,8 +173,23 @@ export function Identify() {
           {status.kind === "working" && (
             <div className="working">
               <div className="pulse" aria-hidden="true" />
-              <p>Analyse de la photo…</p>
-              <p className="hint">La première analyse peut prendre jusqu'à 30 secondes, le temps que le serveur se réveille.</p>
+              {status.progress?.phase === "download" ? (
+                <>
+                  <p>Téléchargement du modèle {zoneShortName(region?.id)}, une seule fois sur cet appareil.</p>
+                  <progress
+                    max={status.progress.total || undefined}
+                    value={status.progress.total ? status.progress.loaded : undefined}
+                  />
+                  <p className="hint">{(status.progress.loaded / 1048576).toFixed(1).replace(".", ",")} Mo</p>
+                </>
+              ) : (
+                <>
+                  <p>{status.needsDownload && !status.progress ? "Préparation du modèle…" : "Analyse de la photo…"}</p>
+                  {config.inference === "api" && (
+                    <p className="hint">La première analyse peut prendre jusqu'à 30 secondes, le temps que le serveur se réveille.</p>
+                  )}
+                </>
+              )}
             </div>
           )}
 
@@ -302,7 +323,7 @@ export function Identify() {
               <p>
                 Je reconnais {region.classes.length} espèces {region.id === "europe" ? "de France métropolitaine" : "des Antilles françaises"}.
                 Change de zone en haut de l'écran si ton oiseau vient d'ailleurs.
-                {!chatAvailable && " Sans photo, le questionnaire n'est disponible que pour les Antilles."}
+                {config.inference === "api" && !chatAvailable && " Sans photo, le questionnaire n'est disponible que pour les Antilles."}
               </p>
               <a href="#/especes">Voir la liste des espèces</a>
             </aside>
