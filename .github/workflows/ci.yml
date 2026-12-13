@@ -29,10 +29,3 @@ jobs:
       - run: pip install -r requirements-ci.txt
       - run: pytest -q
 
-  # Vérifie que l'image Docker se construit (après des tests verts).
-  docker-build:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t birdsfinder:ci .

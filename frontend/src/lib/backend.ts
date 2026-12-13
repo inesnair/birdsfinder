@@ -1,7 +1,4 @@
-// Comptes, ornithotèque et corrections. Deux implémentations derrière la même interface :
-//  - Supabase (en ligne, serveurs UE) quand VITE_SUPABASE_URL est renseigné
-//  - Démo (tout reste dans ce navigateur) sinon : utile en local et en plan B de soutenance
-import { demoMode } from "../config";
+// Comptes, ornithotèque et corrections, en mode démo : tout reste dans ce navigateur (compte fictif).
 import type { RegionId } from "./manifest";
 
 export type Role = "amateur" | "pro" | "admin";
@@ -62,7 +59,7 @@ export type NewCorrection = Omit<Correction, "id" | "status" | "created_at" | "p
 export type ProfileUpdate = Partial<Pick<Profile, "display_name" | "pro_requested" | "organisation" | "terms_accepted_at">>;
 
 export interface Backend {
-  mode: "supabase" | "demo";
+  mode: "demo";
   getUser(): Promise<User | null>;
   onAuthChange(cb: (user: User | null) => void): () => void;
   signIn(): Promise<void>;
@@ -84,9 +81,7 @@ let backendPromise: Promise<Backend> | null = null;
 
 export function getBackend(): Promise<Backend> {
   if (!backendPromise) {
-    backendPromise = demoMode
-      ? import("./demoBackend").then((m) => m.createDemoBackend())
-      : import("./supabaseBackend").then((m) => m.createSupabaseBackend());
+    backendPromise = import("./demoBackend").then((m) => m.createDemoBackend());
   }
   return backendPromise;
 }
