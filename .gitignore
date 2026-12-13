@@ -22,3 +22,6 @@ mlflow.db
 mlruns/
 serving/
 colab/
+
+# Front : dépendances installées par npm install
+frontend/node_modules/

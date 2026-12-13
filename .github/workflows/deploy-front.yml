@@ -1,9 +1,7 @@
 name: Déploiement du front
 
+# Lancement à la main seulement (onglet Actions > Run workflow) : le site en ligne ne bouge plus à chaque push
 on:
-  push:
-    branches: [main]
-    paths: ["frontend/**", ".github/workflows/deploy-front.yml"]
   workflow_dispatch:
 
 permissions:

@@ -27,9 +27,7 @@ export function About() {
         </li>
       </ol>
       <p>
-        {config.inference === "onnx"
-          ? "Ces calculs ont lieu dans ton navigateur : la photo ne quitte pas ton appareil."
-          : "Dans cette version de démonstration, la photo est envoyée à l'API du projet, analysée puis oubliée."}
+        Dans cette version de démonstration, la photo est envoyée à l'API du projet, analysée puis oubliée.
       </p>
 
       <h2>Les modèles en ligne</h2>

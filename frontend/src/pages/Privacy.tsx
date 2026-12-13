@@ -1,4 +1,4 @@
-import { config, demoMode } from "../config";
+import { config } from "../config";
 
 // Politique de confidentialité (RGPD et loi Informatique et Libertés).
 // Toute évolution des traitements doit être reportée ici ET dans le registre (docs/rgpd/registre_traitements.md).
@@ -10,7 +10,7 @@ export function Privacy() {
         BirdsFinder est conçu pour collecter le moins de données possible : sans compte, rien n'est enregistré. Version bêta,
         réalisée dans le cadre d'une formation. Dernière mise à jour : 2 novembre 2026.
       </p>
-      {demoMode && (
+      {(
         <p className="notice plain">
           Cette version fonctionne en mode démo : le compte est fictif et tes observations restent sur ton appareil.
           La photo à identifier est envoyée au serveur du projet pour l'analyse, puis oubliée (voir le tableau ci-dessous).
@@ -43,9 +43,7 @@ export function Privacy() {
           <tr>
             <th scope="row">Identifier un oiseau</th>
             <td>
-              {config.inference === "onnx"
-                ? "La photo est analysée sur ton appareil. Elle n'est ni envoyée ni conservée."
-                : "La photo est envoyée à l'API, analysée en mémoire puis oubliée."}
+              La photo est envoyée à l'API, analysée en mémoire puis oubliée.
             </td>
             <td>Aucune donnée personnelle collectée</td>
             <td>Aucune</td>
@@ -87,9 +85,7 @@ export function Privacy() {
         <li>Google : connexion avec ton compte Google (seuls l'identité et l'e-mail sont demandés).</li>
         <li>GitHub Pages : hébergement du site. Comme tout hébergeur, il reçoit l'adresse IP des visiteurs.</li>
         <li>Hugging Face : hébergement des fichiers des modèles, téléchargés par ton navigateur (adresse IP technique).</li>
-        {config.inference === "api" && (
-          <li>Google Cloud Run (région Paris) : l'API qui analyse la photo ou la description, en mémoire, sans rien conserver.</li>
-        )}
+        <li>Google Cloud Run (région Paris) : l'API qui analyse la photo ou la description, en mémoire, sans rien conserver.</li>
       </ul>
       <p>
         Google, GitHub et Hugging Face sont des sociétés américaines : des données techniques peuvent être traitées hors de

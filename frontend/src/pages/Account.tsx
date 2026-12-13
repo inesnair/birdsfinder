@@ -11,7 +11,6 @@ const ROLE_LABEL: Record<Role, string> = {
 
 export function Account() {
   const { user, profile, backend, setProfile, notify } = useApp();
-  const [organisation, setOrganisation] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -76,30 +75,6 @@ export function Account() {
               </button>
             ))}
           </div>
-        </section>
-      )}
-
-      {profile?.role === "amateur" && backend?.mode === "supabase" && (
-        <section className="panel">
-          <h2>Compte professionnel</h2>
-          {profile.pro_requested ? (
-            <p>Demande envoyée{profile.organisation ? ` pour ${profile.organisation}` : ""}. Elle sera validée manuellement.</p>
-          ) : (
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              void run(async () => {
-                setProfile(await backend.updateProfile({ pro_requested: true, organisation: organisation.trim() || null }));
-                notify("Demande de compte professionnel envoyée");
-              });
-            }}>
-              <p>Ornithologue, bureau d'études, association naturaliste : tu peux proposer des corrections au modèle.</p>
-              <label className="field">
-                <span>Structure</span>
-                <input value={organisation} maxLength={120} onChange={(e) => setOrganisation(e.target.value)} required />
-              </label>
-              <button type="submit" className="btn secondary" disabled={busy}>Demander un compte professionnel</button>
-            </form>
-          )}
         </section>
       )}
 
