@@ -35,6 +35,12 @@ python -m uvicorn app.main:app --reload
 
 Puis **http://localhost:8000/docs** (documentation interactive). La collection Bruno du dossier `bruno/` rejoue la démo (photo facile, photo piège, pas d'oiseau, chat, erreurs).
 
+Avec Docker : `docker build -t birdsfinder . && docker run -p 8000:8000 birdsfinder`.
+
+## Mise en ligne de l'API (Google Cloud Run)
+
+L'API tourne sur Google Cloud Run, région Paris. Elle a été déployée depuis Cloud Shell avec `bash deploy/cloudrun.sh` : Google construit l'image Docker à partir du `Dockerfile`, puis la met en ligne.
+
 ## Les modèles
 
 | Zone (`region`) | Modèle photo | Noms des espèces | Modèle chat |
@@ -89,7 +95,7 @@ pip install -r requirements-ci.txt
 pytest -q
 ```
 
-Les tests utilisent un modèle factice (pas besoin des vrais modèles). La CI GitHub Actions lance le lint et les tests à chaque push. Un second workflow, lancé à la main, publie le site sur GitHub Pages.
+Les tests utilisent un modèle factice (pas besoin des vrais modèles). La CI GitHub Actions lance le lint, les tests et la construction de l'image Docker à chaque push. Un second workflow, lancé à la main, publie le site sur GitHub Pages.
 
 ## Structure
 
@@ -103,6 +109,7 @@ models/       modèles entraînés (Git LFS)
 data/         noms des espèces, fiches et observations du mode chat
 bruno/        collection de requêtes pour la démo
 frontend/     site React
+deploy/       cloudrun.sh (mise en ligne de l'API sur Cloud Run)
 tests/        tests pytest
 docs/rgpd/    registre des traitements
 ```
